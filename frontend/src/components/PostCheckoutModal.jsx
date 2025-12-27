@@ -1,4 +1,4 @@
-// frontend/src/components/PostCheckoutModal.jsx
+
 
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
@@ -41,8 +41,8 @@ function PostCheckoutModal({ isOpen, onClose, orderId, onPrint }) {
     }
   };
 
-  const backdropVariants = { hidden: { opacity: 0 }, visible: { opacity: 1 }, exit: { opacity: 0 }};
-  const modalVariants = { hidden: { y: "-50px", opacity: 0 }, visible: { y: "0", opacity: 1 }, exit: { y: "50px", opacity: 0 }};
+  const backdropVariants = { hidden: { opacity: 0 }, visible: { opacity: 1 }, exit: { opacity: 0 } };
+  const modalVariants = { hidden: { y: "-50px", opacity: 0 }, visible: { y: "0", opacity: 1 }, exit: { y: "50px", opacity: 0 } };
 
   return (
     <AnimatePresence>
@@ -52,7 +52,7 @@ function PostCheckoutModal({ isOpen, onClose, orderId, onPrint }) {
             <SuccessIcon><FiCheckCircle size={32} /></SuccessIcon>
             <ModalTitle>Transaksi Berhasil!</ModalTitle>
             <ModalSubtitle>Pesanan #{orderId} telah berhasil diproses.</ModalSubtitle>
-            
+
             <Form onSubmit={handleSendReceipt}>
               <Input
                 type="email"

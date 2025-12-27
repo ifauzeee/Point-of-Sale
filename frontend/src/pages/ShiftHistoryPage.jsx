@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\ShiftHistoryPage.jsx
+
 
 import React, { useState, useEffect, useCallback } from 'react';
 import styled from 'styled-components';
@@ -10,7 +10,7 @@ import ConfirmationModal from '../components/ConfirmationModal';
 import { motion } from 'framer-motion';
 import PageWrapper from '../components/PageWrapper';
 
-// --- Styled Components dengan Perbaikan Mobile ---
+
 const PageContent = styled.div`
     display: flex;
     flex-direction: column;
@@ -51,7 +51,7 @@ const TableContainer = styled.div`
     overflow: hidden;
 `;
 
-// --- DESKTOP TABLE STYLES ---
+
 const TableWrapper = styled.div`
     display: none;
     @media (min-width: 769px) {
@@ -67,7 +67,7 @@ const Th = styled.th` text-align: center; padding: 15px 20px; background-color: 
 const Td = styled.td` text-align: center; padding: 15px 20px; border-bottom: 1px solid var(--border-color); color: var(--text-primary); vertical-align: middle; &.nowrap { white-space: nowrap; } &.text-left { text-align: left; } `;
 const Tr = styled(motion.tr)` &:last-child > td { border-bottom: none; } `;
 
-// --- MOBILE CARD STYLES ---
+
 const CardList = styled.div`
     display: none;
     @media (max-width: 768px) {
@@ -118,7 +118,7 @@ const InfoItem = styled.div`
 `;
 
 
-// --- SHARED STYLES ---
+
 const ActionButton = styled.button` background: none; border: none; cursor: pointer; color: var(--text-secondary); margin: 0 5px; &:hover { color: var(--red-color); } `;
 const TimePeriodCell = styled.div` font-size: 0.85rem; line-height: 1.3; .start-time { font-weight: 600; } .end-time { color: var(--text-secondary); } `;
 const SalesDetail = styled.div` font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px; `;
@@ -228,14 +228,14 @@ function ShiftHistoryPage() {
             fetchHistory();
         }
     };
-    
-    // Perbaikan: Hapus logika loading dari sini, serahkan ke PageWrapper
+
+
     const renderContent = () => {
         if (history.length === 0) {
             return (
                 <EmptyStateContainer>
                     <FiClock size={48} />
-                    <p style={{marginTop: '15px'}}>Belum ada riwayat shift yang ditutup.</p>
+                    <p style={{ marginTop: '15px' }}>Belum ada riwayat shift yang ditutup.</p>
                 </EmptyStateContainer>
             );
         }
@@ -245,9 +245,9 @@ function ShiftHistoryPage() {
                     <Table>
                         <thead>
                             <tr>
-                                <Th>Kasir</Th> 
+                                <Th>Kasir</Th>
                                 <Th>Waktu Shift</Th>
-                                <Th>Kas Awal</Th> 
+                                <Th>Kas Awal</Th>
                                 <Th>Total Penjualan</Th>
                                 <Th>Kas Akhir Sistem</Th>
                                 {userRole === 'admin' && <Th>Aksi</Th>}
@@ -258,13 +258,13 @@ function ShiftHistoryPage() {
                                 const nonCashSales = (parseFloat(shift.card_sales) || 0) + (parseFloat(shift.qris_sales) || 0) + (parseFloat(shift.other_sales) || 0);
                                 return (
                                     <Tr key={shift.id} custom={i} initial="hidden" animate="visible" variants={tableRowVariants}>
-                                        <Td className="text-left">{shift.user_name}</Td> 
+                                        <Td className="text-left">{shift.user_name}</Td>
                                         <Td>{formatDateTimeCombined(shift.start_time, shift.end_time)}</Td>
                                         <Td className="nowrap">{formatCurrency(shift.starting_cash)}</Td>
                                         <Td className="nowrap">
                                             <strong>{formatCurrency(shift.total_sales)}</strong>
                                             <SalesDetail>
-                                                Tunai: {formatCurrency(shift.cash_sales)} <br/>
+                                                Tunai: {formatCurrency(shift.cash_sales)} <br />
                                                 Non-Tunai: {formatCurrency(nonCashSales)}
                                             </SalesDetail>
                                         </Td>
@@ -328,7 +328,7 @@ function ShiftHistoryPage() {
                         <Title><FiClock /> Riwayat Shift</Title>
                         {userRole === 'admin' && (
                             <HeaderActions>
-                                <ExportButton onClick={handleExport}><FiDownload/> Ekspor CSV</ExportButton>
+                                <ExportButton onClick={handleExport}><FiDownload /> Ekspor CSV</ExportButton>
                                 <ClearHistoryButton onClick={() => openConfirmation('clearAll')}>
                                     <FiAlertTriangle /> Hapus Semua Riwayat
                                 </ClearHistoryButton>

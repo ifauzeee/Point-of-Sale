@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { formatRupiah, parseRupiah } from './formatters.js';
 
 describe('formatters', () => {
-    // Tes untuk fungsi formatRupiah
+
     describe('formatRupiah', () => {
         it('should format a number into a Rupiah string correctly', () => {
             expect(formatRupiah(50000)).toBe('Rp 50.000');
@@ -22,7 +22,7 @@ describe('formatters', () => {
         });
     });
 
-    // Tes untuk fungsi parseRupiah
+
     describe('parseRupiah', () => {
         it('should parse a Rupiah string into a raw number string', () => {
             expect(parseRupiah('Rp 50.000')).toBe('50000');

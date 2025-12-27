@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\components\CustomerFormModal.jsx
+
 
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
@@ -93,7 +93,7 @@ function CustomerFormModal({ isOpen, onClose, onCustomerCreated }) {
                         <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} />
                     </InputGroup>
                     <SaveButton type="submit" disabled={isSubmitting}>
-                        <FiSave/> {isSubmitting ? 'Menyimpan...' : 'Simpan Pelanggan'}
+                        <FiSave /> {isSubmitting ? 'Menyimpan...' : 'Simpan Pelanggan'}
                     </SaveButton>
                 </Form>
             </ModalContainer>

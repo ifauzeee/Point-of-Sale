@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\components\HeldCartsModal.jsx
+
 
 import React from 'react';
 import PropTypes from 'prop-types';
@@ -63,13 +63,13 @@ function HeldCartsModal({ isOpen, onClose, heldCarts, onResume, onDelete }) {
                 <CartList>
                     {heldCarts.length === 0 ? (
                         <EmptyState>
-                            <FiShoppingCart size={48} style={{marginBottom: '20px'}} />
+                            <FiShoppingCart size={48} style={{ marginBottom: '20px' }} />
                             <p>Tidak ada keranjang yang ditahan.</p>
                         </EmptyState>
                     ) : (
                         heldCarts.map(cart => (
                             <CartItem key={cart.id}>
-                                <div onClick={() => onResume(cart.id)} style={{flexGrow: 1}}>
+                                <div onClick={() => onResume(cart.id)} style={{ flexGrow: 1 }}>
                                     <CartInfo>
                                         <CustomerName>
                                             <FiUser size={14} />
@@ -81,7 +81,7 @@ function HeldCartsModal({ isOpen, onClose, heldCarts, onResume, onDelete }) {
                                     </CartInfo>
                                 </div>
                                 <ActionGroup>
-                                    <DeleteButton onClick={(e) => { e.stopPropagation(); onDelete(cart.id); }}><FiTrash2/></DeleteButton>
+                                    <DeleteButton onClick={(e) => { e.stopPropagation(); onDelete(cart.id); }}><FiTrash2 /></DeleteButton>
                                 </ActionGroup>
                             </CartItem>
                         ))

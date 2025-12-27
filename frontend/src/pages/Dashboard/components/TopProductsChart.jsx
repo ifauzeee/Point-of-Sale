@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\Dashboard\components\TopProductsChart.jsx
+
 
 import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';

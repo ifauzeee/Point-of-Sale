@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import styled from 'styled-components';
-import { useNavigate, Link } from 'react-router-dom'; // Added Link import
+import { useNavigate, Link } from 'react-router-dom';
 import { getPurchaseOrders, updatePurchaseOrderStatus } from '../services/api';
 import { toast } from 'react-toastify';
 import { FiPlus, FiEye, FiCheckSquare, FiSend, FiXCircle, FiClipboard } from 'react-icons/fi';
@@ -104,10 +104,10 @@ const StatusBadge = styled.span`
     color: white;
     background-color: ${props => {
         switch (props.status) {
-            case 'DRAFT': return '#6c757d'; // Gray
-            case 'SUBMITTED': return '#0d6efd'; // Blue
-            case 'COMPLETED': return 'var(--green-color)'; // Green
-            case 'CANCELLED': return 'var(--red-color)'; // Red
+            case 'DRAFT': return '#6c757d';
+            case 'SUBMITTED': return '#0d6efd';
+            case 'COMPLETED': return 'var(--green-color)';
+            case 'CANCELLED': return 'var(--red-color)';
             default: return '#6c757d';
         }
     }};
@@ -147,8 +147,7 @@ function PurchaseOrdersPage() {
     }, [fetchPurchaseOrders]);
 
     const handleStatusUpdate = async (id, newStatus, confirmationMessage) => {
-        // IMPORTANT: In a real application, replace window.confirm with a custom modal UI.
-        // window.confirm is blocking and not user-friendly in an iframe environment.
+
         if (window.confirm(confirmationMessage)) {
             try {
                 await toast.promise(
@@ -159,7 +158,7 @@ function PurchaseOrdersPage() {
                         error: 'Gagal memperbarui status.'
                     }
                 );
-                fetchPurchaseOrders(); // Refresh data
+                fetchPurchaseOrders();
             } catch (error) {
                 console.error("Failed to update status:", error);
             }
@@ -194,8 +193,8 @@ function PurchaseOrdersPage() {
                                 {purchaseOrders.map(po => (
                                     <Tr key={po.id}>
                                         <Td>
-                                            {/* Changed to Link for navigation */}
-                                            <Link to={`/purchase-orders/${po.id}`} style={{color: 'var(--primary-color)', fontWeight: '600', textDecoration: 'none'}}>
+
+                                            <Link to={`/purchase-orders/${po.id}`} style={{ color: 'var(--primary-color)', fontWeight: '600', textDecoration: 'none' }}>
                                                 {po.po_number}
                                             </Link>
                                         </Td>
@@ -220,7 +219,7 @@ function PurchaseOrdersPage() {
                                                         <FiXCircle size={16} /> Batalkan
                                                     </ActionButton>
                                                 )}
-                                                {/* Removed FiEye button as PO number is now clickable */}
+
                                             </ActionButtonGroup>
                                         </Td>
                                     </Tr>

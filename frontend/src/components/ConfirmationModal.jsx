@@ -1,13 +1,11 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\components\ConfirmationModal.jsx
+
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiAlertTriangle } from 'react-icons/fi';
 
-// =================================================================
-// STYLED COMPONENTS
-// =================================================================
+
 
 const ModalBackdrop = styled(motion.div)`
   position: fixed;
@@ -69,26 +67,16 @@ const Button = styled.button`
   }
 `;
 
-// =================================================================
-// KOMPONEN UTAMA
-// =================================================================
 
-/**
- * @description Komponen modal konfirmasi yang dapat dianimasikan menggunakan Framer Motion.
- * Ini adalah perbaikan utama yang memastikan animasi keluar berjalan dengan benar.
- * @param {boolean} isOpen - Mengontrol apakah modal terbuka atau tertutup.
- * @param {function} onClose - Fungsi yang dipanggil saat modal ditutup.
- * @param {function} onConfirm - Fungsi yang dipanggil saat tombol konfirmasi diklik.
- * @param {string} title - Judul modal.
- * @param {string} message - Pesan yang ditampilkan di dalam modal.
- */
+
+
 function ConfirmationModal({ isOpen, onClose, onConfirm, title, message }) {
-  // PERBAIKAN: Logika AnimatePresence diperbaiki
+
   return (
     <AnimatePresence>
       {isOpen && (
         <ModalBackdrop
-          key="confirmation-modal-backdrop" // PERBAIKAN: Menambahkan key unik
+          key="confirmation-modal-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -117,9 +105,7 @@ function ConfirmationModal({ isOpen, onClose, onConfirm, title, message }) {
   );
 }
 
-// =================================================================
-// PROP TYPES
-// =================================================================
+
 
 ConfirmationModal.propTypes = {
   isOpen: PropTypes.bool.isRequired,

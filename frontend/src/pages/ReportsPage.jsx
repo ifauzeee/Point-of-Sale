@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\ReportsPage.jsx
+
 
 import React, { useState } from 'react';
 import styled from 'styled-components';
@@ -10,7 +10,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { exportSalesSummaryPDF as exportReport } from '../services/api';
 import PageWrapper from '../components/PageWrapper';
 
-// --- Styled Components ---
+
 const PageContainer = styled.div`
     padding: 30px;
     height: 100%;
@@ -31,7 +31,7 @@ const Title = styled.h1`
     display: flex;
     align-items: center;
     gap: 12px;
-    color: var(--text-primary); /* Ensure consistent text color */
+    color: var(--text-primary);
 `;
 
 const ReportGrid = styled.div`
@@ -40,7 +40,7 @@ const ReportGrid = styled.div`
     gap: 25px;
 
     @media (max-width: 768px) {
-        grid-template-columns: 1fr; /* Stack cards on small screens */
+        grid-template-columns: 1fr;
     }
 `;
 
@@ -68,7 +68,7 @@ const CardTitle = styled.h3`
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--text-primary); /* Ensure consistent text color */
+    color: var(--text-primary);
 `;
 
 const CardDescription = styled.p`
@@ -101,7 +101,7 @@ const ActionButton = styled.button`
     }
 
     @media (max-width: 768px) {
-        width: 100%; /* Full width button on small screens */
+        width: 100%;
     }
 `;
 
@@ -112,8 +112,8 @@ const DateFilterContainer = styled.div`
     margin-top: 15px;
     padding-top: 15px;
     border-top: 1px solid var(--border-color);
-    flex-wrap: wrap; /* Allow wrapping on smaller screens */
-    justify-content: center; /* Center items on smaller screens */
+    flex-wrap: wrap;
+    justify-content: center;
 `;
 const DatePickerWrapper = styled.div`
     .react-datepicker-wrapper input {
@@ -127,7 +127,7 @@ const DatePickerWrapper = styled.div`
         text-align: center;
     }
 `;
-// --- End of Styled Components ---
+
 
 function ReportsPage() {
     const navigate = useNavigate();
@@ -140,11 +140,11 @@ function ReportsPage() {
         toast.info("Sedang membuat laporan...");
         try {
             const response = await exportReport(reportStartDate, reportEndDate);
-            
+
             const url = window.URL.createObjectURL(new Blob([response.data]));
             const link = document.createElement('a');
             link.href = url;
-            
+
             const contentDisposition = response.headers['content-disposition'];
             let fileName = `laporan-penjualan.csv`;
             if (contentDisposition) {
@@ -153,7 +153,7 @@ function ReportsPage() {
                     fileName = fileNameMatch[1];
                 }
             }
-            
+
             link.setAttribute('download', fileName);
             document.body.appendChild(link);
             link.click();

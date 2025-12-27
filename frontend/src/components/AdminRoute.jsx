@@ -7,13 +7,13 @@ const AdminRoute = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const token = localStorage.getItem('token');
-    
+
     let isAdmin = false;
 
     if (token) {
         try {
             const decoded = jwtDecode(token);
-            // Menggunakan optional chaining (?.) untuk mencegah error jika decoded.role tidak ada
+
             if (decoded?.role?.toLowerCase() === 'admin') {
                 isAdmin = true;
             }

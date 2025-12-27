@@ -166,7 +166,7 @@ function LoginPage() {
         event.preventDefault();
         try {
             const userData = { email, password };
-            const response = await login(userData); // GANTI: loginUser -> login
+            const response = await login(userData);
             localStorage.setItem('token', response.data.token);
             navigate('/pos', { replace: true });
         } catch (err) {
@@ -196,8 +196,8 @@ function LoginPage() {
                             <Label htmlFor="password">Password</Label>
                             <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
                         </InputGroup>
-                        <Button type="submit"><FiLogIn style={{ marginRight: '8px' }}/> Login</Button>
-                        
+                        <Button type="submit"><FiLogIn style={{ marginRight: '8px' }} /> Login</Button>
+
                         <LinksContainer>
                             <Link to="/forgot-password">Lupa Password?</Link>
                             <span style={{ margin: '0 10px' }}>|</span>

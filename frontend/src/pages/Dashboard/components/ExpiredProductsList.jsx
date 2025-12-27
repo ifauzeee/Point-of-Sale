@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\Dashboard\components\ExpiredProductsList.jsx
+
 
 import React from 'react';
 import PropTypes from 'prop-types';
@@ -30,15 +30,15 @@ const ListTitle = styled.h3`
     text-align: center;
 `;
 
-// --- PERBAIKAN DI SINI: Hapus properti scrollbar ---
+
 const List = styled.ul`
     list-style: none;
     padding: 0;
     margin: 0;
     flex-grow: 1;
-    /* Menghapus overflow-y dan max-height agar semua item ditampilkan */
+
 `;
-// --- AKHIR PERBAIKAN ---
+
 
 const ListItem = styled.li`
     display: flex;
@@ -115,17 +115,17 @@ function ExpiredProductsList({ loading, expiredProducts = [] }) {
     if (loading) {
         return (
             <ListContainer>
-                <ListTitle><FiIcons.FiClipboard size={22}/> Produk Kadaluarsa</ListTitle>
+                <ListTitle><FiIcons.FiClipboard size={22} /> Produk Kadaluarsa</ListTitle>
                 <SkeletonContainer>
                     {[...Array(5)].map((_, index) => (
-                        <Skeleton 
+                        <Skeleton
                             key={index}
-                            count={1} 
-                            height={60} 
-                            style={{ 
+                            count={1}
+                            height={60}
+                            style={{
                                 marginBottom: '8px',
                                 borderRadius: '12px'
-                            }} 
+                            }}
                         />
                     ))}
                 </SkeletonContainer>
@@ -134,7 +134,7 @@ function ExpiredProductsList({ loading, expiredProducts = [] }) {
     }
     return (
         <ListContainer>
-            <ListTitle><FiIcons.FiClipboard size={22}/> Produk Kadaluarsa</ListTitle>
+            <ListTitle><FiIcons.FiClipboard size={22} /> Produk Kadaluarsa</ListTitle>
             {expiredProducts?.length > 0 ? (
                 <List>
                     {expiredProducts.map(p => (
@@ -147,7 +147,7 @@ function ExpiredProductsList({ loading, expiredProducts = [] }) {
             ) : (
                 <EmptyStateContainer>
                     <EmptyStateIcon>
-                        <FiIcons.FiClipboard size={48}/>
+                        <FiIcons.FiClipboard size={48} />
                     </EmptyStateIcon>
                     <EmptyStateText>
                         Tidak ada produk mendekati kadaluarsa.

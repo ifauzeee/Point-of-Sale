@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\components\Layout.jsx
+
 
 import React from 'react';
 import styled from 'styled-components';
@@ -12,7 +12,7 @@ const AppContainer = styled.div`
   background-color: var(--bg-main);
 
   @media (max-width: 1024px) {
-    flex-direction: column-reverse; /* Pindahkan Sidebar ke bawah */
+    flex-direction: column-reverse;
   }
 `;
 

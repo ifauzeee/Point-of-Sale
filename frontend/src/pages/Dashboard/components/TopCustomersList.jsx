@@ -1,8 +1,8 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\Dashboard\components\TopCustomersList.jsx
+
 
 import React from 'react';
 import PropTypes from 'prop-types';
-import GenericProductList from './GenericProductList'; // PERBAIKAN: Nama file diubah dari GenericList menjadi GenericProductList
+import GenericProductList from './GenericProductList';
 import { FiUsers } from 'react-icons/fi';
 
 function TopCustomersList({ loading, topCustomers = [] }) {

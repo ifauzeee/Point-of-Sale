@@ -8,7 +8,7 @@ import UserFormModal from '../components/UserFormModal';
 import { motion } from 'framer-motion';
 import PageWrapper from '../components/PageWrapper';
 
-// --- Styled Components ---
+
 const PageContainer = styled.div`
     padding: 30px;
     height: 100%;
@@ -123,7 +123,7 @@ const EmptyStateTitle = styled.h3`
     margin-bottom: 10px;
 `;
 
-// Animation variants for table rows
+
 const tableRowVariants = {
     hidden: { opacity: 0, y: -10 },
     visible: (i) => ({
@@ -185,7 +185,7 @@ function UsersPage() {
             fetchUsersAndRoles();
             handleCloseModal();
         } catch (error) {
-            // Toast will show the error, console.error is for debugging
+
             console.error("Save user failed:", error);
         } finally {
             setIsSubmitting(false);
@@ -274,7 +274,7 @@ function UsersPage() {
                     </TableContainer>
                 </PageContainer>
             </PageWrapper>
-            
+
             <ConfirmationModal
                 isOpen={isConfirmOpen}
                 onClose={() => setIsConfirmOpen(false)}

@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\hooks\useOnlineStatus.js
+
 
 import { useState, useEffect } from 'react';
 

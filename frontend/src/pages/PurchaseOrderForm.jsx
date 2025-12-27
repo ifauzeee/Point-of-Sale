@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\PurchaseOrderForm.jsx
+
 
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
@@ -7,9 +7,9 @@ import { getSuppliers, getProducts, createPurchaseOrder } from '../services/api'
 import { toast } from 'react-toastify';
 import { FiSave, FiPlus, FiTrash2, FiArrowLeft } from 'react-icons/fi';
 import Skeleton from 'react-loading-skeleton';
-import { formatRupiah, parseRupiah } from '../utils/formatters'; // <-- PERBAIKAN: Impor formatter
+import { formatRupiah, parseRupiah } from '../utils/formatters';
 
-// --- Styled Components (Tidak Ada Perubahan) ---
+
 const PageContainer = styled.div` padding: 30px; max-width: 1000px; margin: 0 auto; `;
 const PageHeader = styled.header` display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; `;
 const Title = styled.h1` font-size: 1.8rem; `;
@@ -28,7 +28,7 @@ const Td = styled.td` padding: 12px; border-bottom: 1px solid var(--border-color
 const FormFooter = styled.div` padding-top: 25px; margin-top: 25px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; `;
 const SaveButton = styled.button` background-color: var(--primary-color); color: white; border: none; border-radius: 8px; padding: 12px 25px; font-weight: 600; display: flex; align-items: center; gap: 8px; cursor: pointer; &:hover { opacity: 0.9; } &:disabled { opacity: 0.5; cursor: not-allowed; } `;
 
-// --- Simple Modal for Product Selection ---
+
 const ModalBackdrop = styled.div` position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; display: flex; justify-content: center; align-items: center; `;
 const ModalContainer = styled.div` background: var(--bg-surface); padding: 20px; border-radius: 12px; width: 90%; max-width: 600px; max-height: 80vh; display: flex; flex-direction: column; `;
 const ProductSearchInput = styled(Input)` margin-bottom: 15px; `;
@@ -64,7 +64,7 @@ function PurchaseOrderForm() {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    // --- PERBAIKAN: Terapkan formatter pada input harga beli ---
+
     const handleItemChange = (index, field, value) => {
         const newItems = [...formData.items];
         if (field === 'cost_price') {
@@ -74,7 +74,7 @@ function PurchaseOrderForm() {
         }
         setFormData({ ...formData, items: newItems });
     };
-    // --- AKHIR PERBAIKAN ---
+
 
     const addProductToPO = (product) => {
         if (formData.items.some(item => item.product_id === product.id)) {
@@ -155,7 +155,7 @@ function PurchaseOrderForm() {
                                         <tr key={index}>
                                             <Td>{item.name}</Td>
                                             <Td><Input type="number" min="1" value={item.quantity} onChange={(e) => handleItemChange(index, 'quantity', e.target.value)} /></Td>
-                                            {/* --- PERBAIKAN: Terapkan formatter pada input harga beli --- */}
+
                                             <Td>
                                                 <Input
                                                     type="text"
@@ -163,8 +163,8 @@ function PurchaseOrderForm() {
                                                     onChange={(e) => handleItemChange(index, 'cost_price', e.target.value)}
                                                 />
                                             </Td>
-                                            {/* --- AKHIR PERBAIKAN --- */}
-                                            <Td><button type="button" onClick={() => removeItemFromPO(index)} style={{background: 'none', border: 'none', cursor: 'pointer', color: 'var(--red-color)'}}><FiTrash2 /></button></Td>
+
+                                            <Td><button type="button" onClick={() => removeItemFromPO(index)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--red-color)' }}><FiTrash2 /></button></Td>
                                         </tr>
                                     ))}
                                 </tbody>
@@ -185,7 +185,7 @@ function PurchaseOrderForm() {
             {isProductModalOpen && (
                 <ModalBackdrop onClick={() => setIsProductModalOpen(false)}>
                     <ModalContainer onClick={e => e.stopPropagation()}>
-                        <h3 style={{marginBottom: '15px'}}>Pilih Produk</h3>
+                        <h3 style={{ marginBottom: '15px' }}>Pilih Produk</h3>
                         <ProductSearchInput placeholder="Cari produk..." value={productSearchTerm} onChange={(e) => setProductSearchTerm(e.target.value)} autoFocus />
                         <ProductSelectionList>
                             {filteredProductsForModal.map(p => (

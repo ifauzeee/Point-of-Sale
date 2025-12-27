@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
-import { getExpenses, createExpense, updateExpense, deleteExpense } from '../services/api'; // Assuming this connects to your database
+import { getExpenses, createExpense, updateExpense, deleteExpense } from '../services/api';
 import { toast } from 'react-toastify';
 import { FiPlus, FiEdit, FiTrash2, FiDollarSign } from 'react-icons/fi';
 import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
 import EditExpenseModal from '../components/EditExpenseModal';
 
-// Styled Components
+
 const PageContainer = styled.div`
     padding: 30px;
     height: 100%;
@@ -184,7 +184,7 @@ function ExpensesPage() {
                     <FiPlus /> Catat Pengeluaran
                 </AddButton>
             </PageHeader>
-            
+
             <TableContainer>
                 {loading ? (
                     <div style={{ padding: '20px' }}>
@@ -227,7 +227,7 @@ function ExpensesPage() {
                 )}
             </TableContainer>
 
-            <EditExpenseModal 
+            <EditExpenseModal
                 isOpen={isModalOpen}
                 onClose={handleCloseModal}
                 onSave={handleSaveExpense}

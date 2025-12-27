@@ -45,7 +45,7 @@ function RolesPage() {
 
     const handleOpenModal = async (role = null) => {
         if (role) {
-            // Jika mengedit, fetch detailnya untuk mendapatkan izin yang terhubung
+
             const res = await getRoleById(role.id);
             setEditingRole(res.data);
         } else {

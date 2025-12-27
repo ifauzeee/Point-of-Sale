@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\components\StartShiftModal.jsx
+
 
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
@@ -27,7 +27,7 @@ function StartShiftModal({ onShiftStarted }) {
         e.preventDefault();
         setIsSubmitting(true);
         try {
-            // Tidak perlu mengirim data apa pun, backend akan otomatis menggunakan nilai default
+
             await toast.promise(startShift(), {
                 pending: 'Memulai shift...',
                 success: 'Shift berhasil dimulai!',
@@ -45,7 +45,7 @@ function StartShiftModal({ onShiftStarted }) {
         <ModalBackdrop initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             <ModalContainer initial={{ y: -50 }} animate={{ y: 0 }}>
                 <ModalTitle>Mulai Shift Baru?</ModalTitle>
-                <p style={{color: 'var(--text-secondary)', marginBottom: '30px'}}>Kas awal akan diisi secara otomatis sesuai pengaturan admin.</p>
+                <p style={{ color: 'var(--text-secondary)', marginBottom: '30px' }}>Kas awal akan diisi secara otomatis sesuai pengaturan admin.</p>
                 <form onSubmit={handleSubmit}>
                     <Button type="submit" disabled={isSubmitting}>
                         <FiLogIn /> {isSubmitting ? 'Memproses...' : 'Konfirmasi & Mulai Shift'}
@@ -57,7 +57,7 @@ function StartShiftModal({ onShiftStarted }) {
 }
 
 StartShiftModal.propTypes = {
-  onShiftStarted: PropTypes.func.isRequired,
+    onShiftStarted: PropTypes.func.isRequired,
 };
 
 export default StartShiftModal;

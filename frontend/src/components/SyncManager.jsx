@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\components\SyncManager.jsx
+
 
 import { useEffect, useState } from 'react';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
@@ -11,8 +11,8 @@ import { db as offlineDB } from '../utils/offlineDb';
 function SyncManager() {
   const isOnline = useOnlineStatus();
   const [isSyncing, setIsSyncing] = useState(false);
-  
-  // Hook ini akan memantau jumlah order di Dexie secara real-time
+
+
   const offlineOrderCount = useLiveQuery(() => offlineDB.offlineOrders.count(), []);
 
   useEffect(() => {
@@ -31,13 +31,13 @@ function SyncManager() {
             successCount++;
           } catch (error) {
             console.error(`Gagal sinkronisasi order ID lokal ${order.id}:`, error);
-            // Hentikan jika ada error, coba lagi nanti
+
             toast.update(toastId, { render: `Sinkronisasi gagal pada satu transaksi. Mencoba lagi nanti.`, type: 'error', autoClose: 5000 });
             setIsSyncing(false);
             return;
           }
         }
-        
+
         toast.update(toastId, { render: `${successCount} transaksi berhasil disinkronkan!`, type: 'success', autoClose: 5000 });
         setIsSyncing(false);
       }
@@ -46,7 +46,7 @@ function SyncManager() {
     syncOfflineOrders();
   }, [isOnline, isSyncing, offlineOrderCount]);
 
-  // Komponen ini tidak me-render apapun ke UI
+
   return null;
 }
 

@@ -1,4 +1,4 @@
-// frontend/src/pages/Dashboard/components/TargetChart.jsx
+
 
 import React from 'react';
 import PropTypes from 'prop-types';
@@ -80,7 +80,7 @@ function TargetChart({ loading, stats }) {
 
     return (
         <ChartContainer>
-           <ChartTitle><FiTarget size={22} /> Target Pendapatan Bulanan</ChartTitle>
+            <ChartTitle><FiTarget size={22} /> Target Pendapatan Bulanan</ChartTitle>
             {target > 0 ? (
                 <div>
                     <ProgressBarContainer>
@@ -105,6 +105,6 @@ function TargetChart({ loading, stats }) {
 export default TargetChart;
 
 TargetChart.propTypes = {
-  loading: PropTypes.bool.isRequired,
-  stats: PropTypes.object,
+    loading: PropTypes.bool.isRequired,
+    stats: PropTypes.object,
 };

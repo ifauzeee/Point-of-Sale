@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\AdminRewardsPage.jsx
+
 
 import React, { useState, useEffect, useCallback } from 'react';
 import styled from 'styled-components';
@@ -10,7 +10,7 @@ import PageWrapper from '../components/PageWrapper';
 import ConfirmationModal from '../components/ConfirmationModal';
 import RewardFormModal from '../components/RewardFormModal';
 
-// --- Styled Components ---
+
 const PageContainer = styled.div`
     padding: 30px;
     height: 100%;

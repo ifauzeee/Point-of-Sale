@@ -1,4 +1,4 @@
-// frontend/src/components/CheckoutModal.jsx
+
 
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
@@ -149,7 +149,7 @@ function CheckoutModal({ isOpen, onClose, cartTotal, onConfirmCheckout, paymentM
       setChange(paid >= finalTotal ? paid - finalTotal : 0);
     } else {
       setChange(0);
-      setAmountPaid(finalTotal); // Otomatis isi jika bukan tunai
+      setAmountPaid(finalTotal);
     }
   }, [amountPaid, finalTotal, paymentMethod]);
 
@@ -183,14 +183,14 @@ function CheckoutModal({ isOpen, onClose, cartTotal, onConfirmCheckout, paymentM
               </InfoRow>
               {taxRate > 0 && (
                 <InfoRow>
-                    <span>Pajak ({(taxRate * 100).toFixed(1)}%):</span>
-                    <span>Rp {formatRupiah(taxAmount)}</span>
+                  <span>Pajak ({(taxRate * 100).toFixed(1)}%):</span>
+                  <span>Rp {formatRupiah(taxAmount)}</span>
                 </InfoRow>
               )}
-              <InfoRow style={{fontSize: '1.2rem', color: 'var(--text-primary)', borderTop: '1px solid var(--border-color)', paddingTop: '15px'}}>
+              <InfoRow style={{ fontSize: '1.2rem', color: 'var(--text-primary)', borderTop: '1px solid var(--border-color)', paddingTop: '15px' }}>
                 <strong>Total Akhir:</strong>
                 <strong>Rp {formatRupiah(finalTotal)}</strong>
-               </InfoRow>
+              </InfoRow>
               <div>
                 <label style={{ display: 'block', marginBottom: '8px', fontWeight: 500, color: 'var(--text-secondary)' }}>
                   Metode Pembayaran
@@ -201,23 +201,23 @@ function CheckoutModal({ isOpen, onClose, cartTotal, onConfirmCheckout, paymentM
                       {getPaymentIcon('Tunai')} Tunai
                     </PaymentButton>
                   ) : (
-                     paymentMethods.map((method) => (
+                    paymentMethods.map((method) => (
                       <PaymentButton
                         key={method}
                         $active={paymentMethod === method}
                         onClick={() => setPaymentMethod(method)}
-                         aria-label={`Pilih metode pembayaran ${method}`}
+                        aria-label={`Pilih metode pembayaran ${method}`}
                       >
                         {getPaymentIcon(method)} {method}
                       </PaymentButton>
                     ))
-                   )}
+                  )}
                 </PaymentMethodContainer>
               </div>
               {paymentMethod === 'Tunai' && (
                 <>
                   <div>
-                     <label style={{ display: 'block', marginBottom: '8px', fontWeight: 500, color: 'var(--text-secondary)' }}>
+                    <label style={{ display: 'block', marginBottom: '8px', fontWeight: 500, color: 'var(--text-secondary)' }}>
                       Uang Dibayar (Rp)
                     </label>
                     <Input
@@ -227,13 +227,13 @@ function CheckoutModal({ isOpen, onClose, cartTotal, onConfirmCheckout, paymentM
                       placeholder="0"
                       autoFocus
                     />
-                   </div>
+                  </div>
                   <InfoRow>
                     <span>Kembalian:</span>
                     <span>Rp {formatRupiah(change)}</span>
                   </InfoRow>
                 </>
-               )}
+              )}
             </ModalBody>
             <ModalFooter>
               <Button onClick={onClose}>Batal</Button>

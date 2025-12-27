@@ -1,4 +1,4 @@
-// frontend/src/components/DashboardHeader.jsx
+
 
 import React from 'react';
 import PropTypes from 'prop-types';
@@ -128,7 +128,7 @@ const getGreeting = (hour) => {
     return 'Selamat Malam';
 };
 
-// Prop 'onPrint' dihapus karena tidak digunakan lagi
+
 const DashboardHeader = ({ currentTime, onRefresh, onManualPrint, activeShift, onStartShift, onCloseShift, userName, isRefreshing }) => {
     const currentHour = currentTime.getHours();
     const greeting = getGreeting(currentHour);
@@ -152,15 +152,15 @@ const DashboardHeader = ({ currentTime, onRefresh, onManualPrint, activeShift, o
                     {activeShift ? <FiPauseCircle /> : <FiPlayCircle />}
                     {activeShift ? 'Tutup Shift' : 'Mulai Shift'}
                 </ShiftButton>
-                
+
                 <Button onClick={onRefresh} disabled={isRefreshing} aria-live="polite">
                     <RotatingRefreshIcon size={20} $isRefreshing={isRefreshing} />
                     {isRefreshing ? 'Memuat Data...' : 'Refresh Data'}
                 </Button>
 
-                {/* Tombol Cetak yang sudah digabung dan diberi logika */}
-                <Button 
-                    onClick={onManualPrint} 
+
+                <Button
+                    onClick={onManualPrint}
                     disabled={!!activeShift || isRefreshing}
                     title={activeShift ? "Tutup shift terlebih dahulu untuk mencetak laporan" : "Cetak laporan shift terakhir"}
                 >
@@ -171,7 +171,7 @@ const DashboardHeader = ({ currentTime, onRefresh, onManualPrint, activeShift, o
     );
 };
 
-// PropType untuk onPrint juga dihapus
+
 DashboardHeader.propTypes = {
     currentTime: PropTypes.instanceOf(Date).isRequired,
     onRefresh: PropTypes.func.isRequired,

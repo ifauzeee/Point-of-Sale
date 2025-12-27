@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\components\CustomerSelectModal.jsx
+
 
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
@@ -72,12 +72,10 @@ function CustomerSelectModal({ isOpen, onClose, onSelectCustomer }) {
 
         fetchCustomers();
     }, [debouncedSearchTerm, isOpen, isFormOpen]);
-    
+
     const handleCustomerCreated = (newCustomer) => {
         setIsFormOpen(false);
-        // Manually add the new customer to the list for an instant UI update
-        setCustomers(prevCustomers => [newCustomer, ...prevCustomers]);
-        // Then select the customer, which will close this modal
+
         onSelectCustomer(newCustomer);
     };
 
@@ -91,7 +89,7 @@ function CustomerSelectModal({ isOpen, onClose, onSelectCustomer }) {
                         <ModalTitle>Pilih Pelanggan</ModalTitle>
                         <CloseButton onClick={onClose}><FiX size={24} /></CloseButton>
                     </ModalHeader>
-                    <SearchInput 
+                    <SearchInput
                         type="text"
                         placeholder="Ketik nama atau nomor telepon..."
                         value={searchTerm}
@@ -101,15 +99,15 @@ function CustomerSelectModal({ isOpen, onClose, onSelectCustomer }) {
                     <CustomerList>
                         {loading ? <p>Mencari...</p> : customers.map(customer => (
                             <CustomerItem key={customer.id} onClick={() => onSelectCustomer(customer)}>
-                                <p style={{margin: 0, fontWeight: '600'}}>{customer.name}</p>
-                                <p style={{margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: '0.9rem'}}>
+                                <p style={{ margin: 0, fontWeight: '600' }}>{customer.name}</p>
+                                <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
                                     {customer.phone}
                                 </p>
                             </CustomerItem>
                         ))}
                     </CustomerList>
                     <AddCustomerButton onClick={() => setIsFormOpen(true)}>
-                        <FiUserPlus/> Tambah Pelanggan Baru
+                        <FiUserPlus /> Tambah Pelanggan Baru
                     </AddCustomerButton>
                 </ModalContainer>
             </ModalBackdrop>

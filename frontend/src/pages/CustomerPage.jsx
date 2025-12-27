@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\CustomerPage.jsx
+
 
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
@@ -9,9 +9,8 @@ import { toast } from 'react-toastify';
 import { FiEdit, FiTrash2, FiPlus, FiAward, FiPhone, FiMail, FiUsers } from 'react-icons/fi';
 import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
-import PageWrapper from '../components/PageWrapper'; 
+import PageWrapper from '../components/PageWrapper';
 
-// --- Styled Components (dengan perbaikan pada PageHeader) ---
 const PageContainer = styled.div`
     padding: 30px;
     height: 100%;
@@ -19,7 +18,7 @@ const PageContainer = styled.div`
     flex-direction: column;
 `;
 
-// --- PERBAIKAN FINAL DI SINI ---
+
 const PageHeader = styled.header`
     display: flex;
     justify-content: space-between;
@@ -32,7 +31,6 @@ const PageHeader = styled.header`
     padding-bottom: 30px;
     margin-bottom: 0;
 `;
-// --- AKHIR PERBAIKAN ---
 
 const Title = styled.h1`
     font-size: 1.8rem;
@@ -155,7 +153,6 @@ const EmptyStateTitle = styled.h3`
     margin-bottom: 10px;
 `;
 
-
 function CustomerPage() {
     const [customers, setCustomers] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -235,7 +232,7 @@ function CustomerPage() {
                     <FiPlus /> Tambah Pelanggan
                 </AddButton>
             </PageHeader>
-            
+
             {loading ? (
                 <GridWrapper>
                     <CustomerGrid>
@@ -258,12 +255,12 @@ function CustomerPage() {
                                         </ActionButtons>
                                     </CardHeader>
                                     <CardBody>
-                                        {customer.phone && <InfoRow><FiPhone size={14}/> {customer.phone}</InfoRow>}
-                                        {customer.email && <InfoRow><FiMail size={14}/> {customer.email}</InfoRow>}
+                                        {customer.phone && <InfoRow><FiPhone size={14} /> {customer.phone}</InfoRow>}
+                                        {customer.email && <InfoRow><FiMail size={14} /> {customer.email}</InfoRow>}
                                     </CardBody>
                                 </div>
                                 <CardFooter>
-                                    <FiAward size={16}/> {customer.points || 0} Poin
+                                    <FiAward size={16} /> {customer.points || 0} Poin
                                 </CardFooter>
                             </CustomerCard>
                         ))}
@@ -277,7 +274,7 @@ function CustomerPage() {
                 </EmptyStateContainer>
             )}
 
-            <CustomerFormModal 
+            <CustomerFormModal
                 isOpen={isModalOpen}
                 onClose={handleCloseModal}
                 onSave={handleSaveCustomer}

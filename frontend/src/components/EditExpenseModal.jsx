@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import { FiSave, FiX } from 'react-icons/fi';
 import { formatRupiah, parseRupiah } from '../utils/formatters';
 
-// Styled Components
+
 const ModalOverlay = styled.div`
     position: fixed;
     top: 0;
@@ -135,7 +135,7 @@ function EditExpenseModal({ isOpen, onClose, expense, onSave, isSubmitting }) {
     if (!isOpen) return null;
 
     return (
-       <ModalOverlay onClick={onClose}>
+        <ModalOverlay onClick={onClose}>
             <ModalContent onClick={e => e.stopPropagation()}>
                 <ModalHeader>
                     <ModalTitle>Edit Expense</ModalTitle>
@@ -173,9 +173,9 @@ function EditExpenseModal({ isOpen, onClose, expense, onSave, isSubmitting }) {
 export default EditExpenseModal;
 
 EditExpenseModal.propTypes = {
-  isOpen: PropTypes.bool.isRequired,
-  onClose: PropTypes.func.isRequired,
-  expense: PropTypes.object,
-  onSave: PropTypes.func.isRequired,
-  isSubmitting: PropTypes.bool.isRequired,
+    isOpen: PropTypes.bool.isRequired,
+    onClose: PropTypes.func.isRequired,
+    expense: PropTypes.object,
+    onSave: PropTypes.func.isRequired,
+    isSubmitting: PropTypes.bool.isRequired,
 };

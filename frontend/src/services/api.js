@@ -1,19 +1,16 @@
 import axios from 'axios';
 
 const API = axios.create({
-    baseURL: 'http://localhost:5000/api',
+    baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api',
     timeout: 30000,
-    // Tambahkan ini jika Anda menggunakan otentikasi berbasis cookie/session.
-    // Backend harus mengonfigurasi header 'Access-Control-Allow-Credentials' menjadi 'true'.
-    withCredentials: true, 
+
+    withCredentials: true,
 });
 
-// Request Interceptor
+
 API.interceptors.request.use(
     (config) => {
-        // NOTE: Menggunakan localStorage nyaman tetapi rentan terhadap serangan XSS.
-        // Untuk aplikasi produksi dengan keamanan tinggi, pertimbangkan menggunakan
-        // HTTP-Only cookies yang dikelola oleh backend.
+
         const token = localStorage.getItem('token');
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
@@ -32,7 +29,7 @@ API.interceptors.request.use(
     }
 );
 
-// Response Interceptor
+
 API.interceptors.response.use(
     (response) => {
         if (import.meta.env.DEV && import.meta.env.VITE_LOG_LEVEL === 'debug') {
@@ -73,7 +70,7 @@ API.interceptors.response.use(
                     }
                     break;
                 case 403:
-                    errorResponse.message = 'Access forbidden. You lack the necessary permissions.';
+                    errorResponse.message = error.response.data?.message || 'Access forbidden. You lack the necessary permissions.';
                     errorResponse.code = 'FORBIDDEN';
                     break;
                 case 429:
@@ -89,7 +86,7 @@ API.interceptors.response.use(
             errorResponse.code = 'NO_RESPONSE';
         }
 
-        // Logika retry sederhana untuk error server (5xx), hanya coba sekali.
+
         if (errorResponse.status && errorResponse.status >= 500 && !originalRequest._retry) {
             originalRequest._retry = true;
             console.warn('Server error detected, retrying request...');
@@ -100,11 +97,7 @@ API.interceptors.response.use(
     }
 );
 
-/**
- * Creates query parameters from an object, handling circular references.
- * @param {Object} params - Parameters to convert to query string.
- * @returns {string} - URL-encoded query string.
- */
+
 const createQueryParams = (params = {}) => {
     const searchParams = new URLSearchParams();
     for (const [key, value] of Object.entries(params)) {
@@ -127,11 +120,6 @@ const createQueryParams = (params = {}) => {
     return searchParams.toString();
 };
 
-
-// --- API Services ---
-// (Semua fungsi API dari kode asli Anda ditempatkan di sini)
-
-// User & Auth
 export const login = (userData) => API.post('/users/login', userData);
 export const registerAdmin = (userData) => API.post('/users/register', userData);
 export const createUserByAdmin = (userData) => API.post('/users', userData);
@@ -141,7 +129,6 @@ export const deleteUser = (id) => API.delete(`/users/${id}`);
 export const forgotPassword = (data) => API.post('/users/forgot-password', data);
 export const resetPassword = (token, data) => API.post(`/users/reset-password/${token}`, data);
 
-// Roles & Permissions
 export const getRoles = () => API.get('/roles');
 export const getRoleById = (id) => API.get(`/roles/${id}`);
 export const createRole = (roleData) => API.post('/roles', roleData);
@@ -149,7 +136,6 @@ export const updateRole = (id, roleData) => API.put(`/roles/${id}`, roleData);
 export const deleteRole = (id) => API.delete(`/roles/${id}`);
 export const getPermissions = () => API.get('/roles/permissions');
 
-// Products
 export const getProducts = (params = {}) => API.get(`/products?${createQueryParams(params)}`);
 export const getProductById = (id) => API.get(`/products/${id}`);
 export const createProduct = (productData) => API.post('/products', productData);
@@ -158,7 +144,6 @@ export const deleteProduct = (id) => API.delete(`/products/${id}`);
 export const receiveStock = (submissionData) => API.post('/products/receive-stock', submissionData);
 export const adjustStock = (adjustmentData) => API.post('/stock/adjust', adjustmentData);
 
-// Orders
 export const createOrder = (orderData) => API.post('/orders', orderData);
 export const getOrders = (startDate, endDate) => API.get(`/orders?${createQueryParams({ startDate, endDate })}`);
 export const getOrderById = (id) => API.get(`/orders/${id}`);
@@ -167,7 +152,6 @@ export const sendReceipt = (orderId, email) => API.post(`/orders/${orderId}/send
 export const clearOrderHistory = () => API.delete('/orders/clear-history');
 export const exportOrders = (startDate, endDate) => API.get(`/orders/export?${createQueryParams({ startDate, endDate })}`, { responseType: 'blob' });
 
-// Analytics
 export const getStats = (startDate, endDate, compareStartDate, compareEndDate) => API.get(`/analytics/stats?${createQueryParams({ startDate, endDate, compareStartDate, compareEndDate })}`);
 export const getDailySales = (startDate, endDate) => API.get(`/analytics/daily-sales?${createQueryParams({ startDate, endDate })}`);
 export const getTopProducts = (startDate, endDate) => API.get(`/analytics/top-products?${createQueryParams({ startDate, endDate })}`);
@@ -183,12 +167,10 @@ export const getExpiredProducts = (days = 30) => API.get(`/analytics/expired-pro
 export const getDailyRevenueProfit = (startDate, endDate) => API.get(`/analytics/daily-revenue-profit?${createQueryParams({ startDate, endDate })}`);
 export const getProductProfitabilityReport = (params) => API.get('/analytics/product-profitability', { params });
 
-// Reports
 export const exportSalesSummaryPDF = (startDate, endDate) => API.get(`/reports/sales-summary?${createQueryParams({ startDate, endDate })}`, {
     responseType: 'blob',
 });
 
-// Settings
 export const getEmailSettings = () => API.get('/settings/email');
 export const saveEmailSettings = (settingsData) => API.post('/settings/email', settingsData);
 export const getRevenueTarget = () => API.get('/settings/revenue-target');
@@ -196,7 +178,6 @@ export const saveRevenueTarget = (targetData) => API.post('/settings/revenue-tar
 export const getBusinessSettings = () => API.get('/settings/business');
 export const saveBusinessSettings = (settingsData) => API.post('/settings/business', settingsData);
 
-// Categories & Subcategories
 export const getCategories = () => API.get('/categories');
 export const createCategory = (name) => API.post('/categories', { name });
 export const deleteCategory = (id) => API.delete(`/categories/${id}`);
@@ -204,13 +185,11 @@ export const getSubCategories = (categoryId) => API.get(`/categories/${categoryI
 export const createSubCategory = (categoryId, subCategoryData) => API.post(`/categories/${categoryId}/subcategories`, subCategoryData);
 export const deleteSubCategory = (id) => API.delete(`/categories/subcategories/${id}`);
 
-// Suppliers
 export const getSuppliers = () => API.get('/suppliers');
 export const createSupplier = (supplierData) => API.post('/suppliers', supplierData);
 export const updateSupplier = (id, supplierData) => API.put(`/suppliers/${id}`, supplierData);
 export const deleteSupplier = (id) => API.delete(`/suppliers/${id}`);
 
-// Customers
 export const getCustomers = (searchTerm = '') => API.get(`/customers?search=${searchTerm}`);
 export const getCustomerById = (id) => API.get(`/customers/${id}`);
 export const getCustomerHistory = (id) => API.get(`/customers/${id}/history`);
@@ -220,13 +199,11 @@ export const createCustomer = (customerData) => API.post('/customers', customerD
 export const updateCustomer = (id, customerData) => API.put(`/customers/${id}`, customerData);
 export const deleteCustomer = (id) => API.delete(`/customers/${id}`);
 
-// Expenses
 export const getExpenses = () => API.get('/expenses');
 export const createExpense = (expenseData) => API.post('/expenses', expenseData);
 export const updateExpense = (id, expenseData) => API.put(`/expenses/${id}`, expenseData);
 export const deleteExpense = (id) => API.delete(`/expenses/${id}`);
 
-// Promotions
 export const getPromotions = () => API.get('/promotions');
 export const getPromotionById = (id) => API.get(`/promotions/${id}`);
 export const createPromotion = (promoData) => API.post('/promotions', promoData);
@@ -234,7 +211,6 @@ export const updatePromotion = (id, promoData) => API.put(`/promotions/${id}`, p
 export const deletePromotion = (id) => API.delete(`/promotions/${id}`);
 export const validateCoupon = (code) => API.get(`/promotions/validate/${code}`);
 
-// Shifts
 export const getCurrentShift = () => API.get('/shifts/current');
 export const startShift = (data = {}) => API.post('/shifts/start', data);
 export const closeShift = (id, data) => API.post(`/shifts/close/${id}`, data);
@@ -243,24 +219,20 @@ export const deleteShift = (id) => API.delete(`/shifts/${id}`);
 export const clearShiftHistory = () => API.delete('/shifts/clear-history');
 export const exportShiftHistory = () => API.get('/shifts/export', { responseType: 'blob' });
 
-// Purchase Orders
 export const getPurchaseOrders = () => API.get('/purchase-orders');
 export const createPurchaseOrder = (poData) => API.post('/purchase-orders', poData);
 export const updatePurchaseOrderStatus = (id, status) => API.patch(`/purchase-orders/${id}/status`, { status });
 export const getPurchaseOrderById = (id) => API.get(`/purchase-orders/${id}`);
 
-// Raw Materials
 export const getRawMaterials = () => API.get('/raw-materials');
 export const createRawMaterial = (materialData) => API.post('/raw-materials', materialData);
 export const updateRawMaterial = (id, materialData) => API.put(`/raw-materials/${id}`, materialData);
 export const deleteRawMaterial = (id) => API.delete(`/raw-materials/${id}`);
 
-// Upload
 export const uploadImage = (formData) => API.post('/upload/image', formData, {
     headers: { 'Content-Type': 'multipart/form-data' },
 });
 
-// Rewards
 export const getRewards = () => API.get('/rewards');
 export const createReward = (rewardData) => API.post('/rewards', rewardData);
 export const updateReward = (id, rewardData) => API.put(`/rewards/${id}`, rewardData);

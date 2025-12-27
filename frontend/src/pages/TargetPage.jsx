@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\TargetPage.jsx
+
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
@@ -7,7 +7,7 @@ import { toast } from 'react-toastify';
 import { FiArrowLeft, FiTarget, FiDollarSign, FiCalendar, FiSun } from 'react-icons/fi';
 import Skeleton from 'react-loading-skeleton';
 
-// --- Styled Components (Tidak Ada Perubahan) ---
+
 const PageContainer = styled.div`
     padding: 30px;
     max-width: 900px;
@@ -121,7 +121,7 @@ const CalculationResult = styled.div`
     }
 `;
 
-// --- FUNGSI HELPER UNTUK FORMAT ANGKA ---
+
 const formatToCurrency = (value) => {
     if (!value) return '';
     const number = Number(String(value).replace(/[^0-9]/g, ''));
@@ -175,22 +175,21 @@ function TargetPage() {
             console.error("Error saving target:", error);
         }
     };
-    
+
     useEffect(() => {
         const target = parseFloat(calculatorTarget);
         if (!isNaN(target) && target > 0) {
-            const daysInMonth = 30; // Asumsi rata-rata 30 hari
-            const weeksInMonth = 4; // Asumsi 4 minggu
+            const daysInMonth = 30;
+            const weeksInMonth = 4;
             setCalculation({
                 daily: target / daysInMonth,
-                // ✅ PERBAIKAN: Target mingguan dibagi 4, bukan dikali 7 dari harian
                 weekly: target / weeksInMonth,
             });
         } else {
             setCalculation(null);
         }
     }, [calculatorTarget]);
-    
+
     const formatDisplayCurrency = (value) => `Rp ${formatToCurrency(value)}`;
     const formatCalculatedCurrency = (value) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(value);
 
@@ -203,7 +202,7 @@ function TargetPage() {
                     Kembali ke Dashboard
                 </BackButton>
             </PageHeader>
-            
+
             {loading ? <Skeleton height={300} /> : (
                 <Grid>
                     <SettingsCard>
@@ -225,7 +224,7 @@ function TargetPage() {
                             <Button type="submit">Simpan Target</Button>
                         </Form>
                     </SettingsCard>
-                    
+
                     <SettingsCard>
                         <CardTitle><FiDollarSign /> Kalkulator Target</CardTitle>
                         <InputGroup>

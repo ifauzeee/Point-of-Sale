@@ -1,4 +1,4 @@
-// frontend/src/pages/PromotionsPage.jsx
+
 
 import React, { useState, useEffect, useCallback } from 'react';
 import styled from 'styled-components';
@@ -8,9 +8,9 @@ import { toast } from 'react-toastify';
 import { FiPlus, FiTrash2, FiTag, FiEdit } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import PageWrapper from '../components/PageWrapper';
-import ConfirmationModal from '../components/ConfirmationModal'; // <-- Impor Modal
+import ConfirmationModal from '../components/ConfirmationModal';
 
-// --- Styled Components (Tidak Ada Perubahan) ---
+
 const PageContainer = styled.div` padding: 30px; height: 100%; display: flex; flex-direction: column; `;
 const PageHeader = styled.header` display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-shrink: 0; `;
 const Title = styled.h1` font-size: 1.8rem; display: flex; align-items: center; gap: 12px; `;
@@ -38,12 +38,11 @@ function PromotionsPage() {
     const [promotions, setPromotions] = useState([]);
     const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
-    // ==========================================================
-    // ✅ PERBAIKAN: Tambahkan state untuk modal konfirmasi
-    // ==========================================================
+
+
     const [isConfirmOpen, setIsConfirmOpen] = useState(false);
     const [promotionToDelete, setPromotionToDelete] = useState(null);
-    // ==========================================================
+
 
     const fetchPromotions = useCallback(async () => {
         setLoading(true);
@@ -61,17 +60,12 @@ function PromotionsPage() {
         fetchPromotions();
     }, [fetchPromotions]);
 
-    // ==========================================================
-    // ✅ PERBAIKAN: Buat fungsi baru untuk membuka modal
-    // ==========================================================
+
     const openDeleteConfirmation = (promotion) => {
         setPromotionToDelete(promotion);
         setIsConfirmOpen(true);
     };
 
-    // ==========================================================
-    // ✅ PERBAIKAN: Pindahkan logika hapus ke fungsi konfirmasi
-    // ==========================================================
     const confirmDelete = async () => {
         if (!promotionToDelete) return;
 
@@ -121,7 +115,7 @@ function PromotionsPage() {
                                         <Td>{promo.is_active ? 'Aktif' : 'Tidak Aktif'}</Td>
                                         <Td>
                                             <ActionButton onClick={() => navigate(`/promotions/edit/${promo.id}`)}><FiEdit size={18} /></ActionButton>
-                                            {/* ✅ PERBAIKAN: Ganti onClick ke fungsi baru */}
+
                                             <ActionButton $danger onClick={() => openDeleteConfirmation(promo)}><FiTrash2 size={18} /></ActionButton>
                                         </Td>
                                     </Tr>
@@ -156,7 +150,7 @@ function PromotionsPage() {
                 </PageContainer>
             </PageWrapper>
 
-            {/* ✅ PERBAIKAN: Tambahkan komponen modal di sini */}
+
             <ConfirmationModal
                 isOpen={isConfirmOpen}
                 onClose={() => setIsConfirmOpen(false)}

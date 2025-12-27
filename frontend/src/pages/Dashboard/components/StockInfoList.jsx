@@ -1,8 +1,8 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\Dashboard\components\StockInfoList.jsx
+
 
 import React from 'react';
 import PropTypes from 'prop-types';
-import GenericProductList from './GenericProductList'; // PERBAIKAN: Nama file diubah dari GenericList menjadi GenericProductList
+import GenericProductList from './GenericProductList';
 import { FiArchive } from 'react-icons/fi';
 
 function StockInfoList({ loading, stockInfo = [] }) {

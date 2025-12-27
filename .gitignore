@@ -8,6 +8,8 @@ node_modules/
 /frontend/build
 /backend/exports
 /backend/uploads
+dist/
+build/
 
 # File Log
 logs

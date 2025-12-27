@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\Dashboard\components\CashierPerformanceList.jsx
+
 
 import React from 'react';
 import PropTypes from 'prop-types';
@@ -30,7 +30,7 @@ const ListTitle = styled.h3`
     text-align: center;
 `;
 
-// FIXED: Removed max-height and overflow-y to allow the component to grow naturally with its content.
+
 const List = styled.ul`
     list-style: none;
     padding: 0;

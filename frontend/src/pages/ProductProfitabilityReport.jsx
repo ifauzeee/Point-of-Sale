@@ -8,7 +8,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { FiArrowLeft, FiTrendingUp, FiCalendar } from 'react-icons/fi';
 import Skeleton from 'react-loading-skeleton';
 
-// --- Styled Components ---
+
 const PageContainer = styled.div` padding: 30px; height: 100%; display: flex; flex-direction: column; `;
 const PageHeader = styled.header` margin-bottom: 20px; `;
 const Title = styled.h1` font-size: 1.8rem; display: flex; align-items: center; gap: 12px; `;
@@ -60,7 +60,7 @@ function ProductProfitabilityReport() {
                 <Title><FiTrendingUp /> Laporan Profitabilitas Produk</Title>
             </PageHeader>
             <FilterContainer>
-                <FiCalendar size={20} style={{color: 'var(--text-secondary)'}}/>
+                <FiCalendar size={20} style={{ color: 'var(--text-secondary)' }} />
                 <span>Filter Tanggal:</span>
                 <DatePickerWrapper>
                     <DatePicker selected={filters.startDate} onChange={(date) => handleDateChange('startDate', date)} dateFormat="dd/MM/yyyy" maxDate={filters.endDate} />
@@ -77,11 +77,11 @@ function ProductProfitabilityReport() {
                         <thead>
                             <Tr>
                                 <Th>Produk</Th>
-                                <Th style={{textAlign: 'center'}}>Terjual</Th>
-                                <Th style={{textAlign: 'right'}}>Pendapatan</Th>
-                                <Th style={{textAlign: 'right'}}>Modal</Th>
-                                <Th style={{textAlign: 'right'}}>Laba Kotor</Th>
-                                <Th style={{textAlign: 'center'}}>Marjin (%)</Th>
+                                <Th style={{ textAlign: 'center' }}>Terjual</Th>
+                                <Th style={{ textAlign: 'right' }}>Pendapatan</Th>
+                                <Th style={{ textAlign: 'right' }}>Modal</Th>
+                                <Th style={{ textAlign: 'right' }}>Laba Kotor</Th>
+                                <Th style={{ textAlign: 'center' }}>Marjin (%)</Th>
                             </Tr>
                         </thead>
                         <tbody>
@@ -95,18 +95,18 @@ function ProductProfitabilityReport() {
                                 reportData.map(item => (
                                     <Tr key={item.id}>
                                         <Td>{item.name}</Td>
-                                        <Td style={{textAlign: 'center'}}>{item.total_quantity_sold} unit</Td>
-                                        <Td style={{textAlign: 'right'}}>{formatCurrency(item.total_revenue)}</Td>
-                                        <Td style={{textAlign: 'right'}}>{formatCurrency(item.total_cost)}</Td>
-                                        <Td style={{textAlign: 'right'}}>
+                                        <Td style={{ textAlign: 'center' }}>{item.total_quantity_sold} unit</Td>
+                                        <Td style={{ textAlign: 'right' }}>{formatCurrency(item.total_revenue)}</Td>
+                                        <Td style={{ textAlign: 'right' }}>{formatCurrency(item.total_cost)}</Td>
+                                        <Td style={{ textAlign: 'right' }}>
                                             <ProfitText isNegative={item.total_profit < 0}>{formatCurrency(item.total_profit)}</ProfitText>
                                         </Td>
-                                        <Td style={{textAlign: 'center'}}>{item.profit_margin_percentage}%</Td>
+                                        <Td style={{ textAlign: 'center' }}>{item.profit_margin_percentage}%</Td>
                                     </Tr>
                                 ))
                             ) : (
                                 <Tr>
-                                    <Td colSpan="6" style={{textAlign: 'center', padding: '50px 0'}}>
+                                    <Td colSpan="6" style={{ textAlign: 'center', padding: '50px 0' }}>
                                         Tidak ada data penjualan pada rentang tanggal ini.
                                     </Td>
                                 </Tr>

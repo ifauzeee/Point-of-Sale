@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\PosPage.jsx
+
 import React, { useState, useEffect, useContext, useRef, useCallback, useReducer } from 'react';
 import styled from 'styled-components';
 import { getProducts, createOrder, getOrderById, validateCoupon } from '../services/api';
@@ -22,7 +22,7 @@ import { jwtDecode } from 'jwt-decode';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 import { addOfflineOrder } from '../utils/offlineDb';
 
-// --- Styled Components ---
+
 const PageGrid = styled.div`
     display: grid;
     grid-template-columns: 1fr 420px;
@@ -379,7 +379,7 @@ const getPriceDisplay = (variants) => {
     return `${formatCurrency(minPrice)} - ${formatCurrency(maxPrice)}`;
 };
 
-// --- useReducer setup ---
+
 const cartInitialState = {
     items: [],
     selectedCustomer: null,
@@ -776,9 +776,9 @@ function PosPage() {
                         disabled={!!appliedDiscount}
                     />
                     {appliedDiscount ? (
-                        <ActionButton onClick={removeDiscount}><FiTrash2/> Batal</ActionButton>
+                        <ActionButton onClick={removeDiscount}><FiTrash2 /> Batal</ActionButton>
                     ) : (
-                        <ActionButton onClick={handleApplyCoupon}><FiTag/> Terapkan</ActionButton>
+                        <ActionButton onClick={handleApplyCoupon}><FiTag /> Terapkan</ActionButton>
                     )}
                 </PromoSection>
                 {cart.length > 0 && (
@@ -788,7 +788,7 @@ function PosPage() {
                             <span>Rp {new Intl.NumberFormat('id-ID').format(cartTotal)}</span>
                         </TotalRow>
                         {appliedDiscount && (
-                            <TotalRow style={{color: 'var(--green-color)'}}>
+                            <TotalRow style={{ color: 'var(--green-color)' }}>
                                 <span>Diskon ({appliedDiscount.name})</span>
                                 <span>- Rp {new Intl.NumberFormat('id-ID').format(discountAmount)}</span>
                             </TotalRow>

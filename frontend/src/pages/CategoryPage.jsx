@@ -6,7 +6,7 @@ import { FiPlus, FiTrash2, FiChevronRight, FiArrowLeft } from 'react-icons/fi';
 import ConfirmationModal from '../components/ConfirmationModal';
 import { useDataFetching } from '../hooks/useDataFetching';
 
-// --- Styled Components ---
+
 const PageContainer = styled.div`
   padding: 30px;
   height: 100%;
@@ -161,7 +161,7 @@ function CategoryPage() {
         setNewCategoryName('');
         fetchCategories();
     };
-    
+
     const handleCreateSubCategory = async (e) => {
         e.preventDefault();
         if (!newSubCategoryName.trim()) {
@@ -175,7 +175,7 @@ function CategoryPage() {
         setNewSubCategoryName('');
         handleSelectCategory(selectedCategory);
     };
-    
+
     const openConfirmation = (type, data) => {
         setModalState({ isOpen: true, type, data });
     };
@@ -186,7 +186,7 @@ function CategoryPage() {
 
         const promise = type === 'category' ? deleteCategory(data.id) : deleteSubCategory(data.id);
         const entityName = type === 'category' ? 'Kategori' : 'Sub-kategori';
-        
+
         try {
             await toast.promise(promise, {
                 pending: `Menghapus ${entityName}...`,

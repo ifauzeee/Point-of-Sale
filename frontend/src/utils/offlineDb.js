@@ -1,4 +1,3 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\utils\offlineDb.js
 
 import Dexie from 'dexie';
 
@@ -8,11 +7,7 @@ db.version(1).stores({
     offlineOrders: '++id, orderData.createdAt',
 });
 
-/**
- * Adds an offline order to the Dexie database.
- * @param {Object} orderData - Order data with required fields: createdAt, items, total_amount.
- * @returns {Promise<{success: boolean, id?: number, error?: string}>} - Result of the operation.
- */
+
 export async function addOfflineOrder(orderData) {
     try {
         if (!orderData || typeof orderData !== 'object') {
@@ -24,7 +19,7 @@ export async function addOfflineOrder(orderData) {
         if (!Array.isArray(orderData.items) || orderData.items.length === 0) {
             return { success: false, error: 'Missing or invalid required field: items' };
         }
-        // --- PERBAIKAN: Mengganti validasi dari 'total' menjadi 'total_amount' ---
+
         if (typeof orderData.total_amount !== 'number' || orderData.total_amount < 0) {
             return { success: false, error: 'Missing or invalid required field: total_amount' };
         }
@@ -36,10 +31,7 @@ export async function addOfflineOrder(orderData) {
     }
 }
 
-/**
- * Retrieves all offline orders from the Dexie database.
- * @returns {Promise<{success: boolean, data?: Array, error?: string}>} - Array of offline orders or error.
- */
+
 export async function getAllOfflineOrders() {
     try {
         const data = await db.offlineOrders.toArray();
@@ -50,11 +42,7 @@ export async function getAllOfflineOrders() {
     }
 }
 
-/**
- * Deletes an offline order by ID.
- * @param {number} id - ID of the order to delete.
- * @returns {Promise<{success: boolean, error?: string}>} - Result of the operation.
- */
+
 export async function deleteOfflineOrder(id) {
     try {
         if (typeof id !== 'number' || id <= 0) {

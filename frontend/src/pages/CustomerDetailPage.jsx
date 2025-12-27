@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\CustomerDetailPage.jsx
+
 
 import React, { useState, useEffect, useCallback } from 'react';
 import styled, { keyframes } from 'styled-components';
@@ -9,11 +9,11 @@ import Skeleton from 'react-loading-skeleton';
 import { FiArrowLeft, FiUser, FiAward, FiShoppingBag, FiGift, FiCalendar, FiTrendingUp, FiStar, FiRefreshCw } from 'react-icons/fi';
 import RedeemRewardModal from '../components/RedeemRewardModal';
 
-// --- Animations ---
+
 const fadeIn = keyframes` from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); }`;
 const pulse = keyframes` 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); }`;
 
-// --- Styled Components ---
+
 const PageContainer = styled.div` padding: 20px; max-width: 1200px; margin: 0 auto; animation: ${fadeIn} 0.6s ease-out; `;
 const BackLink = styled(Link)` display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); text-decoration: none; margin-bottom: 15px; font-weight: 500; padding: 8px 16px; border-radius: 8px; transition: all 0.2s ease; &:hover { color: var(--primary-color); background-color: var(--bg-surface); transform: translateX(-2px); }`;
 const Header = styled.div` display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; `;
@@ -21,13 +21,13 @@ const CustomerName = styled.h1` font-size: 2rem; color: var(--text-primary); mar
 const StatusBadge = styled.span` padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; background: linear-gradient(135deg, var(--primary-color), #4f46e5); color: white; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); `;
 const RefreshButton = styled.button` display: flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-surface); color: var(--text-secondary); cursor: pointer; transition: all 0.2s ease; &:hover { background: var(--primary-color); color: white; border-color: var(--primary-color); } &:disabled { opacity: 0.5; cursor: not-allowed; } svg { transition: transform 0.2s ease; } &:hover svg { transform: rotate(90deg); }`;
 
-// --- PERBAIKAN DI SINI ---
-// Mengubah `align-items: flex-start` menjadi `align-items: stretch`
+
+
 const TopCardsGrid = styled.div` 
     display: grid; 
     grid-template-columns: 350px 1fr; 
     gap: 20px; 
-    align-items: stretch; // Ini akan membuat kedua kartu memiliki tinggi yang sama
+    align-items: stretch;
     margin-bottom: 20px; 
     
     @media (max-width: 1024px) { 
@@ -38,7 +38,7 @@ const TopCardsGrid = styled.div`
         grid-template-columns: 1fr; 
     }
 `;
-// --- AKHIR PERBAIKAN ---
+
 
 const InfoCard = styled.div` 
     background: var(--bg-surface); 
@@ -122,7 +122,7 @@ function CustomerDetailPage() {
     const fetchData = useCallback(async (isRefresh = false) => {
         if (isRefresh) setRefreshing(true); else setLoading(true);
         try {
-            const [customerRes, historyRes, statsRes, rewardsRes] = await Promise.all([ getCustomerById(id), getCustomerHistory(id), getCustomerStats(id), getRewards() ]);
+            const [customerRes, historyRes, statsRes, rewardsRes] = await Promise.all([getCustomerById(id), getCustomerHistory(id), getCustomerStats(id), getRewards()]);
             setCustomer(customerRes.data);
             setHistory(historyRes.data);
             setStats(statsRes.data);
@@ -135,9 +135,9 @@ function CustomerDetailPage() {
     const handleRefresh = () => fetchData(true);
 
     const filteredHistory = history.filter(item => new Date(item.created_at).toLocaleString('id-ID').toLowerCase().includes(searchTerm.toLowerCase()) || (item.description && item.description.toLowerCase().includes(searchTerm.toLowerCase())));
-    
-    if (loading) { return ( <PageContainer> <Skeleton count={5} height={40} style={{ marginBottom: '20px' }} /> <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' }}> <Skeleton height={120} /> <Skeleton height={120} /> <Skeleton height={120} /> </div> </PageContainer> ); }
-    if (!customer) { return ( <PageContainer> <EmptyState> <FiUser /> <h3>Pelanggan Tidak Ditemukan</h3> <p>Pelanggan dengan ID tersebut tidak ditemukan dalam sistem.</p> </EmptyState> </PageContainer> ); }
+
+    if (loading) { return (<PageContainer> <Skeleton count={5} height={40} style={{ marginBottom: '20px' }} /> <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' }}> <Skeleton height={120} /> <Skeleton height={120} /> <Skeleton height={120} /> </div> </PageContainer>); }
+    if (!customer) { return (<PageContainer> <EmptyState> <FiUser /> <h3>Pelanggan Tidak Ditemukan</h3> <p>Pelanggan dengan ID tersebut tidak ditemukan dalam sistem.</p> </EmptyState> </PageContainer>); }
 
     return (
         <>
@@ -232,7 +232,7 @@ function CustomerDetailPage() {
                     </div>
                 </HistoryTableContainer>
             </PageContainer>
-            
+
             <RedeemRewardModal
                 isOpen={isRedeemModalOpen}
                 onClose={() => setIsRedeemModalOpen(false)}

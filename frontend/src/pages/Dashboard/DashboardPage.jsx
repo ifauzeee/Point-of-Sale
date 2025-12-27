@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\Dashboard\DashboardPage.jsx
+
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import styled from 'styled-components';
@@ -23,11 +23,8 @@ import TargetChart from '../../components/TargetChart';
 import ProfitRevenueChart from './components/ProfitRevenueChart';
 import TopCustomersList from './components/TopCustomersList';
 import StockInfoList from './components/StockInfoList';
-// ==========================================================
-// ✅ PERBAIKAN: Path impor telah diperbaiki di sini
-// ==========================================================
+
 import StaleProductsList from "./components/StaleProductsList";
-// ==========================================================
 import ExpiredProductsList from './components/ExpiredProductsList';
 import CashierPerformanceList from './components/CashierPerformanceList';
 import { useShift } from '../../context/ShiftContext';
@@ -118,7 +115,7 @@ function DashboardPage() {
                 setLoading(false);
             }
         };
-        
+
         fetchData();
     }, [startDate, endDate]);
 
@@ -140,11 +137,11 @@ function DashboardPage() {
         toast.info("Laporan harian siap, klik 'Cetak Laporan' untuk mencetak.");
     }, [startDate, endDate, dashboardData]);
 
-    const handleManualPrint = useReactToPrint({ 
+    const handleManualPrint = useReactToPrint({
         content: () => reportRef.current,
         documentTitle: `Laporan-Harian-${new Date().toISOString().slice(0, 10)}`
     });
-    
+
     useEffect(() => {
         if (dailyReportData) {
             handleManualPrint();
@@ -184,7 +181,7 @@ function DashboardPage() {
                             isRefreshing={loading}
                         />
                     </motion.div>
-                    
+
                     <motion.div variants={itemVariants} style={{ gridColumn: '1 / -1' }}>
                         <StatCardGrid
                             loading={loading}
@@ -214,7 +211,7 @@ function DashboardPage() {
                             data={dashboardData.topProducts}
                         />
                     </motion.div>
-                    
+
                     <motion.div variants={itemVariants} style={{ gridColumn: '1 / -1' }}>
                         <NotificationsPanel
                             loading={loading}
@@ -229,7 +226,7 @@ function DashboardPage() {
                             topCustomers={dashboardData.topCustomers}
                         />
                     </motion.div>
-                    
+
                     <motion.div variants={itemVariants} style={{ gridColumn: '1 / -1' }}>
                         <CashierPerformanceList
                             loading={loading}
@@ -259,7 +256,7 @@ function DashboardPage() {
                     </motion.div>
                 </DashboardGrid>
             </PageWrapper>
-            
+
             {isStartShiftModalOpen && <StartShiftModal onShiftStarted={() => { refreshShiftStatus(); setStartShiftModalOpen(false); }} />}
             {isCloseShiftModalOpen && activeShift && <CloseShiftModal shiftId={activeShift.id} onShiftClosed={() => { refreshShiftStatus(); setCloseShiftModalOpen(false); }} onClose={() => setCloseShiftModalOpen(false)} />}
             <div style={{ display: 'none' }}><DailyReport ref={reportRef} data={dailyReportData} /></div>

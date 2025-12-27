@@ -1,4 +1,4 @@
-// frontend/src/pages/ProductFormPage.jsx
+
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
@@ -7,12 +7,12 @@ import { getCategories, getSubCategories, getSuppliers, getProductById, createPr
 import { toast } from 'react-toastify';
 import { FiSave, FiPlus, FiTrash2, FiArrowLeft, FiUpload } from 'react-icons/fi';
 import Skeleton from 'react-loading-skeleton';
-import 'react-loading-skeleton/dist/skeleton.css'; // Don't forget to import the CSS for Skeleton
+import 'react-loading-skeleton/dist/skeleton.css';
 import { formatRupiah, parseRupiah } from '../utils/formatters';
-import { motion } from 'framer-motion'; // <-- Import framer-motion
-import PageWrapper from '../components/PageWrapper'; // <-- Import PageWrapper
+import { motion } from 'framer-motion';
+import PageWrapper from '../components/PageWrapper';
 
-// --- Styled Components ---
+
 const PageContainer = styled(motion.div)` 
     padding: 30px; 
     max-width: 900px; 
@@ -94,12 +94,12 @@ function ProductFormPage() {
                     expiration_date: product.expiration_date ? new Date(product.expiration_date).toISOString().split('T')[0] : '',
                     variants: product.variants && product.variants.length > 0
                         ? product.variants.map(v => ({
-                              id: v.id,
-                              name: v.name || '',
-                              price: v.price !== undefined ? v.price : '',
-                              cost_price: v.cost_price !== undefined ? v.cost_price : '',
-                              barcode: v.barcode || '',
-                          }))
+                            id: v.id,
+                            name: v.name || '',
+                            price: v.price !== undefined ? v.price : '',
+                            cost_price: v.cost_price !== undefined ? v.cost_price : '',
+                            barcode: v.barcode || '',
+                        }))
                         : [{ name: 'Reguler', price: '', cost_price: '', barcode: '' }]
                 });
             } catch (error) {
@@ -281,7 +281,7 @@ function ProductFormPage() {
                     <Label>Total Stok</Label>
                     <Input name="stock" type="number" value={formData.stock} onChange={handleChange} required />
                 </InputGroup>
-                
+
                 <InputGroup>
                     <Label>Ambang Batas Stok Rendah</Label>
                     <Input name="low_stock_threshold" type="number" value={formData.low_stock_threshold} onChange={handleChange} required />
@@ -317,7 +317,7 @@ function ProductFormPage() {
                     <FileInputContainer>
                         <Input name="image_url" value={selectedFile ? selectedFile.name : formData.image_url} onChange={handleChange} placeholder="URL Gambar atau pilih file" disabled={!!selectedFile} />
                         <UploadButton type="button" onClick={triggerFileInput}> <FiUpload /> Unggah </UploadButton>
-                        <FileInput type="file" accept="image/*" onChange={handleFileChange} ref={fileInputRef} />
+
                     </FileInputContainer>
                     {selectedFile && <small style={{ color: 'var(--text-secondary)', marginTop: '5px' }}>File dipilih: {selectedFile.name}</small>}
                     {formData.image_url && !selectedFile && <small style={{ color: 'var(--text-secondary)', marginTop: '5px' }}>URL Gambar: {formData.image_url}</small>}

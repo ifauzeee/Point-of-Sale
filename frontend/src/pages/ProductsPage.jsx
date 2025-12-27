@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\ProductsPage.jsx
+
 
 import React, { useState } from 'react';
 import styled from 'styled-components';
@@ -11,7 +11,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import PageWrapper from '../components/PageWrapper';
 import { useDataFetching } from '../hooks/useDataFetching';
 
-// --- Styled Components ---
+
 const PageContainer = styled.div`
     padding: 30px;
     height: 100%;
@@ -172,15 +172,15 @@ function ProductsPage() {
     return (
         <>
             <PageWrapper loading={loading}>
-              <PageContainer>
-                <PageHeader>
-                    <Title><FiPackage /> Produk</Title>
-                    <AddButton to="/products/new">
-                        <FiPlus size={18} /> Tambah Produk
-                    </AddButton>
-                </PageHeader>
-                {renderContent()}
-              </PageContainer>
+                <PageContainer>
+                    <PageHeader>
+                        <Title><FiPackage /> Produk</Title>
+                        <AddButton to="/products/new">
+                            <FiPlus size={18} /> Tambah Produk
+                        </AddButton>
+                    </PageHeader>
+                    {renderContent()}
+                </PageContainer>
             </PageWrapper>
 
             <ConfirmationModal

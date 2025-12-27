@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\ReceiveStockPage.jsx
+
 
 import React, { useState, useEffect, useCallback } from 'react';
 import styled from 'styled-components';
@@ -95,7 +95,7 @@ function ReceiveStockPage() {
     const removeFromReceiveList = (productId) => {
         setReceiveList(receiveList.filter(item => item.id !== productId));
     };
-    
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         const itemsToSubmit = receiveList
@@ -111,7 +111,7 @@ function ReceiveStockPage() {
         }
 
         setIsSubmitting(true);
-        
+
         const submissionData = {
             items: itemsToSubmit,
             purchase_order_id: poContext ? parseInt(poContext.id, 10) : null,
@@ -139,7 +139,7 @@ function ReceiveStockPage() {
                 navigate('/products');
             }
         } catch (error) {
-            console.error("Submit error in ReceiveStockPage:", error.data || error); 
+            console.error("Submit error in ReceiveStockPage:", error.data || error);
         } finally {
             setIsSubmitting(false);
         }
@@ -162,7 +162,7 @@ function ReceiveStockPage() {
                             {filteredProducts.map(p => (
                                 <ListItem key={p.id} onClick={() => addProductToReceiveList(p)} $isSelected={receiveList.some(item => item.id === p.id)}>
                                     <span>{p.name} <small>(Stok: {p.stock})</small></span>
-                                    <button style={{background: 'none', border: 'none', cursor: 'pointer', color: 'var(--primary-color)'}}>
+                                    <button style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--primary-color)' }}>
                                         <FiPlusCircle size={20} />
                                     </button>
                                 </ListItem>
@@ -195,7 +195,7 @@ function ReceiveStockPage() {
                                                 />
                                             </Td>
                                             <Td>
-                                                <button type="button" onClick={() => removeFromReceiveList(item.id)} style={{background: 'none', border: 'none', cursor: 'pointer', color: 'var(--red-color)'}}>
+                                                <button type="button" onClick={() => removeFromReceiveList(item.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--red-color)' }}>
                                                     <FiTrash2 />
                                                 </button>
                                             </Td>

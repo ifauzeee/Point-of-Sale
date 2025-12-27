@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\Dashboard\components\StatCardGrid.jsx
+
 
 import React, { useState, useMemo } from 'react';
 import PropTypes from 'prop-types';
@@ -92,13 +92,6 @@ const ExpandButton = styled.button`
     }
 `;
 
-/**
- * FIXED: Handles division by zero gracefully. If the previous value was 0,
- * any positive current value is considered a 100% increase.
- * @param {number|null|undefined} current - Current value.
- * @param {number|null|undefined} previous - Previous value.
- * @returns {number|null} - Percentage change or null if invalid.
- */
 const calculatePercentageChange = (current, previous) => {
     if (
         current === null || current === undefined ||

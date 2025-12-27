@@ -1,4 +1,4 @@
-// frontend/src/components/PageWrapper.jsx
+
 
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -24,15 +24,12 @@ const pageTransition = {
   ease: "easeInOut",
 };
 
-/**
- * PageWrapper now focuses solely on providing consistent page transition animations.
- * The loading state is handled by parent components.
- */
+
 const PageWrapper = ({ children }) => {
   return (
     <AnimatePresence mode="wait">
       <motion.div
-        key="page-content-wrapper" // A consistent key can be used here
+        key="page-content-wrapper"
         initial="initial"
         animate="animate"
         exit="exit"

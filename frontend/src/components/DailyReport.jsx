@@ -1,4 +1,4 @@
-// frontend/src/components/DailyReport.jsx
+
 import React from 'react';
 import PropTypes from 'prop-types';
 
@@ -71,7 +71,7 @@ const DailyReport = React.forwardRef(({ data }, ref) => {
                     }
                 `}
             </style>
-            
+
             <div className="report-header">
                 <h1>Laporan Kinerja Harian</h1>
                 <p>Periode: {formatDate(data.startDate)} - {formatDate(data.endDate)}</p>
@@ -130,10 +130,10 @@ const DailyReport = React.forwardRef(({ data }, ref) => {
     );
 });
 
-DailyReport.displayName = 'DailyReport'; // Add display name for forwardRef components
+DailyReport.displayName = 'DailyReport';
 
 export default DailyReport;
 
 DailyReport.propTypes = {
-  data: PropTypes.object,
+    data: PropTypes.object,
 };

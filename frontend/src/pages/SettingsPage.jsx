@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\SettingsPage.jsx
+
 
 import React, { useState, useEffect, useContext } from 'react';
 import styled from 'styled-components';
@@ -10,7 +10,7 @@ import { Link } from 'react-router-dom';
 import { FiCheckCircle, FiX } from 'react-icons/fi';
 import { formatRupiah, parseRupiah } from '../utils/formatters';
 
-// --- Styled Components ---
+
 const PageContainer = styled.div`
     padding: 30px;
 `;
@@ -19,20 +19,18 @@ const Title = styled.h1`
     margin-bottom: 30px;
 `;
 
-// ==========================================================
-// ✅ PERBAIKAN: Mengubah layout grid agar menjadi 2 kolom
-// ==========================================================
+
 const SettingsGrid = styled.div`
     display: grid;
-    grid-template-columns: 1fr 1.2fr; /* Creates two columns */
+    grid-template-columns: 1fr 1.2fr;
     gap: 30px;
-    align-items: flex-start; /* Aligns cards to the top */
+    align-items: flex-start;
 
     @media (max-width: 1024px) {
-        grid-template-columns: 1fr; /* Reverts to a single column on smaller screens */
+        grid-template-columns: 1fr;
     }
 `;
-// ==========================================================
+
 
 const Column = styled.div`
     display: flex;
@@ -278,7 +276,7 @@ function SettingsPage() {
             tax_rate: (parseFloat(formData.tax_rate) || 0) / 100,
             default_starting_cash: parseFloat(parseRupiah(formData.default_starting_cash)) || 0
         };
-        
+
         await toast.promise(saveBusinessSettings(dataToSave), {
             pending: 'Menyimpan...',
             success: 'Setelan bisnis berhasil diperbarui!',
@@ -321,17 +319,17 @@ function SettingsPage() {
                                 <Label>Alamat</Label>
                                 <Input as="textarea" rows="3" name="address" value={formData.address} onChange={handleBusinessChange} placeholder="Alamat lengkap toko" />
                             </InputGroup>
-                            
+
                             <InputGroup>
                                 <Label>Kas Awal Default untuk Kasir (Rp)</Label>
                                 <Input
                                     name="default_starting_cash"
                                     type="text"
                                     value={formatRupiah(formData.default_starting_cash)}
-                                    onChange={(e) => setFormData(prev => ({...prev, default_starting_cash: parseRupiah(e.target.value)}))}
+                                    onChange={(e) => setFormData(prev => ({ ...prev, default_starting_cash: parseRupiah(e.target.value) }))}
                                 />
                             </InputGroup>
-                            
+
                             <InputGroup>
                                 <Label>Format Struk</Label>
                                 <Select name="receipt_template" value={formData.receipt_template} onChange={handleBusinessChange}>
@@ -349,9 +347,9 @@ function SettingsPage() {
                             </InputGroup>
                             <InputGroup>
                                 <Label>Tarif Pajak Global (%)</Label>
-                                <Input type="number" name="tax_rate" value={formData.tax_rate} onChange={handleBusinessChange} step="0.01" min="0" max="100"/>
+                                <Input type="number" name="tax_rate" value={formData.tax_rate} onChange={handleBusinessChange} step="0.01" min="0" max="100" />
                             </InputGroup>
-                            <InputGroup><Label>Metode Pembayaran</Label><TagsContainer>{formData.payment_methods.map(method => (<Tag key={method}>{method}<RemoveTagButton type="button" onClick={() => removePaymentMethod(method)}><FiX size={16} /></RemoveTagButton></Tag>))}</TagsContainer><div style={{ display: 'flex', gap: '10px', marginTop: '10px' }}><Input value={newPaymentMethod} onChange={(e) => setNewPaymentMethod(e.target.value)} onKeyPress={(e) => { if (e.key === 'Enter') { e.preventDefault(); addPaymentMethod(); } }} placeholder="Tambah metode baru"/><Button type="button" onClick={addPaymentMethod}>Tambah</Button></div></InputGroup>
+                            <InputGroup><Label>Metode Pembayaran</Label><TagsContainer>{formData.payment_methods.map(method => (<Tag key={method}>{method}<RemoveTagButton type="button" onClick={() => removePaymentMethod(method)}><FiX size={16} /></RemoveTagButton></Tag>))}</TagsContainer><div style={{ display: 'flex', gap: '10px', marginTop: '10px' }}><Input value={newPaymentMethod} onChange={(e) => setNewPaymentMethod(e.target.value)} onKeyPress={(e) => { if (e.key === 'Enter') { e.preventDefault(); addPaymentMethod(); } }} placeholder="Tambah metode baru" /><Button type="button" onClick={addPaymentMethod}>Tambah</Button></div></InputGroup>
 
                             <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                                 <Button type="submit" $primary>Simpan Profil</Button>
@@ -383,9 +381,9 @@ function SettingsPage() {
                             </div>
                         ) : (
                             <Form onSubmit={handleEmailSave}>
-                                <InputGroup><Label>Email Pengirim (Gmail)</Label><Input type="email" name="email" value={emailSettings.email} onChange={handleEmailChange} required/></InputGroup>
-                                <InputGroup><Label>Nama Pengirim</Label><Input type="text" name="sender_name" value={emailSettings.sender_name} onChange={handleEmailChange} placeholder="Nama Bisnis Anda"/></InputGroup>
-                                <InputGroup><Label>Sandi Aplikasi</Label><Input type="password" name="appPassword" value={emailSettings.appPassword} onChange={handleEmailChange} required placeholder="16 karakter sandi aplikasi"/><small style={{ color: 'var(--text-secondary)', marginTop: '5px', display: 'block' }}>Tidak tahu? <Link to="/tutorial/app-password" style={{ color: 'var(--primary-color)' }}>Lihat tutorial</Link></small></InputGroup>
+                                <InputGroup><Label>Email Pengirim (Gmail)</Label><Input type="email" name="email" value={emailSettings.email} onChange={handleEmailChange} required /></InputGroup>
+                                <InputGroup><Label>Nama Pengirim</Label><Input type="text" name="sender_name" value={emailSettings.sender_name} onChange={handleEmailChange} placeholder="Nama Bisnis Anda" /></InputGroup>
+                                <InputGroup><Label>Sandi Aplikasi</Label><Input type="password" name="appPassword" value={emailSettings.appPassword} onChange={handleEmailChange} required placeholder="16 karakter sandi aplikasi" /><small style={{ color: 'var(--text-secondary)', marginTop: '5px', display: 'block' }}>Tidak tahu? <Link to="/tutorial/app-password" style={{ color: 'var(--primary-color)' }}>Lihat tutorial</Link></small></InputGroup>
                                 <div style={{ display: 'flex', gap: '15px', justifyContent: 'flex-end' }}>
                                     {isEditingEmail && savedEmail && <Button type="button" onClick={() => setIsEditingEmail(false)}>Batal</Button>}
                                     <Button type="submit" $primary>Simpan</Button>

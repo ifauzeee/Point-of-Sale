@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\QuickActionsPage.jsx
+
 
 import React from 'react';
 import styled from 'styled-components';
@@ -112,33 +112,33 @@ function QuickActionsPage() {
                 </BackButton>
             </PageHeader>
             <Grid>
-                {/* --- SEKSI 1: OPERASIONAL & TRANSAKSI --- */}
-                <GridTitle><FiZap size={22}/> Operasional & Transaksi</GridTitle>
-                <ActionButton onClick={() => navigate('/pos')}><FiShoppingCart size={30}/><span>Transaksi Baru</span></ActionButton>
-                <ActionButton onClick={() => navigate('/expenses')}><FiDollarSign size={30}/><span>Catat Pengeluaran</span></ActionButton>
-                <ActionButton onClick={() => navigate('/targets')}><FiTarget size={30}/><span>Atur Target</span></ActionButton>
-                <ActionButton onClick={() => navigate('/shift-history')}><FiClock size={30}/><span>Riwayat Shift</span></ActionButton>
 
-                {/* --- SEKSI 2: MANAJEMEN INVENTARIS --- */}
-                <GridTitle><FiPackage size={22}/> Manajemen Inventaris</GridTitle>
-                <ActionButton onClick={() => navigate('/products/new')}><FiPlusSquare size={30}/><span>Tambah Produk</span></ActionButton>
-                <ActionButton onClick={() => navigate('/products')}><FiArchive size={30}/><span>Daftar Produk</span></ActionButton>
-                <ActionButton onClick={() => navigate('/receive-stock')}><FiUpload size={30}/><span>Terima Stok</span></ActionButton>
-                <ActionButton onClick={() => navigate('/stock-adjustment')}><FiEdit size={30}/><span>Penyesuaian Stok</span></ActionButton>
-                <ActionButton onClick={() => navigate('/purchase-orders')}><FiClipboard size={30}/><span>Purchase Order</span></ActionButton>
-                <ActionButton onClick={() => navigate('/raw-materials')}><FiBox size={30}/><span>Bahan Baku</span></ActionButton>
+                <GridTitle><FiZap size={22} /> Operasional & Transaksi</GridTitle>
+                <ActionButton onClick={() => navigate('/pos')}><FiShoppingCart size={30} /><span>Transaksi Baru</span></ActionButton>
+                <ActionButton onClick={() => navigate('/expenses')}><FiDollarSign size={30} /><span>Catat Pengeluaran</span></ActionButton>
+                <ActionButton onClick={() => navigate('/targets')}><FiTarget size={30} /><span>Atur Target</span></ActionButton>
+                <ActionButton onClick={() => navigate('/shift-history')}><FiClock size={30} /><span>Riwayat Shift</span></ActionButton>
 
 
-                {/* --- SEKSI 3: PENGELOLAAN TOKO --- */}
-                <GridTitle><FiHome size={22}/> Pengelolaan Toko</GridTitle>
-                <ActionButton onClick={() => navigate('/users')}><FiUserCheck size={30}/><span>Kelola Pengguna</span></ActionButton>
-                <ActionButton onClick={() => navigate('/roles')}><FiShield size={30}/><span>Manajemen Peran</span></ActionButton>
-                <ActionButton onClick={() => navigate('/customers')}><FiUsers size={30}/><span>Kelola Pelanggan</span></ActionButton>
-                <ActionButton onClick={() => navigate('/suppliers')}><FiTruck size={30}/><span>Kelola Pemasok</span></ActionButton>
-                <ActionButton onClick={() => navigate('/categories')}><FiList size={30}/><span>Kelola Kategori</span></ActionButton>
-                <ActionButton onClick={() => navigate('/promotions')}><FiTag size={30}/><span>Kelola Promosi</span></ActionButton>
-                <ActionButton onClick={() => navigate('/rewards')}><FiGift size={30}/><span>Kelola Hadiah</span></ActionButton>
-                <ActionButton onClick={() => navigate('/settings')}><FiSettings size={30}/><span>Semua Pengaturan</span></ActionButton>
+                <GridTitle><FiPackage size={22} /> Manajemen Inventaris</GridTitle>
+                <ActionButton onClick={() => navigate('/products/new')}><FiPlusSquare size={30} /><span>Tambah Produk</span></ActionButton>
+                <ActionButton onClick={() => navigate('/products')}><FiArchive size={30} /><span>Daftar Produk</span></ActionButton>
+                <ActionButton onClick={() => navigate('/receive-stock')}><FiUpload size={30} /><span>Terima Stok</span></ActionButton>
+                <ActionButton onClick={() => navigate('/stock-adjustment')}><FiEdit size={30} /><span>Penyesuaian Stok</span></ActionButton>
+                <ActionButton onClick={() => navigate('/purchase-orders')}><FiClipboard size={30} /><span>Purchase Order</span></ActionButton>
+                <ActionButton onClick={() => navigate('/raw-materials')}><FiBox size={30} /><span>Bahan Baku</span></ActionButton>
+
+
+
+                <GridTitle><FiHome size={22} /> Pengelolaan Toko</GridTitle>
+                <ActionButton onClick={() => navigate('/users')}><FiUserCheck size={30} /><span>Kelola Pengguna</span></ActionButton>
+                <ActionButton onClick={() => navigate('/roles')}><FiShield size={30} /><span>Manajemen Peran</span></ActionButton>
+                <ActionButton onClick={() => navigate('/customers')}><FiUsers size={30} /><span>Kelola Pelanggan</span></ActionButton>
+                <ActionButton onClick={() => navigate('/suppliers')}><FiTruck size={30} /><span>Kelola Pemasok</span></ActionButton>
+                <ActionButton onClick={() => navigate('/categories')}><FiList size={30} /><span>Kelola Kategori</span></ActionButton>
+                <ActionButton onClick={() => navigate('/promotions')}><FiTag size={30} /><span>Kelola Promosi</span></ActionButton>
+                <ActionButton onClick={() => navigate('/rewards')}><FiGift size={30} /><span>Kelola Hadiah</span></ActionButton>
+                <ActionButton onClick={() => navigate('/settings')}><FiSettings size={30} /><span>Semua Pengaturan</span></ActionButton>
             </Grid>
         </PageContainer>
     );

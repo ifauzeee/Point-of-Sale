@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\components\RedeemRewardModal.jsx
+
 
 import React, { useState, useEffect, useCallback } from 'react';
 import PropTypes from 'prop-types';
@@ -8,9 +8,9 @@ import { FiX, FiGift, FiLoader } from 'react-icons/fi';
 import { getRewards, redeemRewardForCustomer } from '../services/api';
 import { toast } from 'react-toastify';
 import Skeleton from 'react-loading-skeleton';
-import ConfirmationModal from './ConfirmationModal'; // Impor modal konfirmasi
+import ConfirmationModal from './ConfirmationModal';
 
-// --- Styled Components ---
+
 const ModalBackdrop = styled(motion.div)`
   position: fixed;
   top: 0;
@@ -123,7 +123,7 @@ const EmptyStateContainer = styled.div`
   min-height: 200px;
 `;
 
-// Komponen untuk item hadiah
+
 const RewardItem = ({ reward, customerPoints, onRedeem }) => {
   const isDisabled = customerPoints < reward.points_cost;
   return (
@@ -185,7 +185,7 @@ function RedeemRewardModal({ isOpen, onClose, customer, onRedemptionSuccess }) {
           error: (err) => err.response?.data?.message || 'Gagal menukarkan hadiah.'
         }
       );
-      onRedemptionSuccess(); // Refresh data di halaman detail
+      onRedemptionSuccess();
     } catch (error) {
       console.error(error);
     } finally {
@@ -222,9 +222,9 @@ function RedeemRewardModal({ isOpen, onClose, customer, onRedemptionSuccess }) {
                   </RewardList>
                 ) : (
                   <EmptyStateContainer>
-                      <FiGift size={48} style={{ marginBottom: '20px' }} />
-                      <h3>Belum Ada Hadiah</h3>
-                      <p>Saat ini belum ada katalog hadiah yang tersedia.</p>
+                    <FiGift size={48} style={{ marginBottom: '20px' }} />
+                    <h3>Belum Ada Hadiah</h3>
+                    <p>Saat ini belum ada katalog hadiah yang tersedia.</p>
                   </EmptyStateContainer>
                 )}
               </ModalBody>
@@ -232,7 +232,7 @@ function RedeemRewardModal({ isOpen, onClose, customer, onRedemptionSuccess }) {
           </ModalBackdrop>
         )}
       </AnimatePresence>
-      
+
       <ConfirmationModal
         isOpen={isConfirmOpen}
         onClose={() => setIsConfirmOpen(false)}

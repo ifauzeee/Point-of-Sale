@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\components\CloseShiftModal.jsx
+
 
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
@@ -32,7 +32,7 @@ function CloseShiftModal({ shiftId, onShiftClosed, onClose }) {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        // FIXED: Added validation for the input
+
         const cashAmount = parseFloat(parseRupiah(physicalEndingCash));
         if (isNaN(cashAmount) || cashAmount < 0) {
             return toast.error("Masukkan jumlah kas yang valid (angka positif).");
@@ -53,11 +53,11 @@ function CloseShiftModal({ shiftId, onShiftClosed, onClose }) {
         <ModalBackdrop initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onClose}>
             <ModalContainer initial={{ y: -50 }} animate={{ y: 0 }} onClick={e => e.stopPropagation()}>
                 <ModalTitle>Konfirmasi Tutup Shift</ModalTitle>
-                <p style={{color: 'var(--text-secondary)', marginBottom: '30px', textAlign: 'left', lineHeight: '1.6'}}>
+                <p style={{ color: 'var(--text-secondary)', marginBottom: '30px', textAlign: 'left', lineHeight: '1.6' }}>
                     Anda akan otomatis keluar. Hitung uang tunai fisik di laci dan masukkan jumlahnya di bawah ini.
                 </p>
                 <form onSubmit={handleSubmit}>
-                    <label htmlFor="physicalEndingCash" style={{fontWeight: 500, marginBottom: '8px', display: 'block'}}>Kas Akhir Fisik (Rp)</label>
+                    <label htmlFor="physicalEndingCash" style={{ fontWeight: 500, marginBottom: '8px', display: 'block' }}>Kas Akhir Fisik (Rp)</label>
                     <Input
                         id="physicalEndingCash"
                         type="text"
@@ -77,9 +77,9 @@ function CloseShiftModal({ shiftId, onShiftClosed, onClose }) {
 }
 
 CloseShiftModal.propTypes = {
-  shiftId: PropTypes.number.isRequired,
-  onShiftClosed: PropTypes.func.isRequired,
-  onClose: PropTypes.func.isRequired,
+    shiftId: PropTypes.number.isRequired,
+    onShiftClosed: PropTypes.func.isRequired,
+    onClose: PropTypes.func.isRequired,
 };
 
 export default CloseShiftModal;

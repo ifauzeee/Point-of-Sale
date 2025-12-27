@@ -1,4 +1,4 @@
-// frontend/src/pages/ForgotPasswordPage.jsx
+
 
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
@@ -7,7 +7,7 @@ import { forgotPassword } from '../services/api';
 import { toast } from 'react-toastify';
 import { FiMail } from 'react-icons/fi';
 
-// --- Styled Components (Sama seperti LoginPage) ---
+
 const PageContainer = styled.div`
   display: flex;
   height: 100vh;
@@ -116,42 +116,42 @@ function ForgotPasswordPage() {
     } catch (err) {
       toast.error(err.response?.data?.message || 'Terjadi kesalahan.');
     } finally {
-        setIsSubmitting(false);
+      setIsSubmitting(false);
     }
   };
 
   return (
     <PageContainer>
-        <BrandingPanel>
-            <BrandingContent>
-                <BrandingTitle>Lupa Password?</BrandingTitle>
-                <BrandingSubtitle>Jangan khawatir, kami akan membantu Anda mendapatkan kembali akses ke akun Anda.</BrandingSubtitle>
-            </BrandingContent>
-        </BrandingPanel>
-        <FormPanel>
-            <FormBox>
-                <Title>Atur Ulang Password</Title>
-                <Subtitle>Masukkan email Anda untuk menerima link pemulihan.</Subtitle>
-                <Form onSubmit={handleSubmit}>
-                    <InputGroup>
-                        <Label htmlFor="email">Alamat Email</Label>
-                        <Input 
-                        id="email" 
-                        type="email" 
-                        value={email} 
-                        onChange={(e) => setEmail(e.target.value)} 
-                        required 
-                        autoFocus 
-                        />
-                    </InputGroup>
-                    <Button type="submit" disabled={isSubmitting}>
-                        <FiMail style={{ marginRight: '8px' }}/> 
-                        {isSubmitting ? 'Mengirim...' : 'Kirim Link Reset'}
-                    </Button>
-                    <BackLink to="/login">Kembali ke Halaman Login</BackLink>
-                </Form>
-            </FormBox>
-        </FormPanel>
+      <BrandingPanel>
+        <BrandingContent>
+          <BrandingTitle>Lupa Password?</BrandingTitle>
+          <BrandingSubtitle>Jangan khawatir, kami akan membantu Anda mendapatkan kembali akses ke akun Anda.</BrandingSubtitle>
+        </BrandingContent>
+      </BrandingPanel>
+      <FormPanel>
+        <FormBox>
+          <Title>Atur Ulang Password</Title>
+          <Subtitle>Masukkan email Anda untuk menerima link pemulihan.</Subtitle>
+          <Form onSubmit={handleSubmit}>
+            <InputGroup>
+              <Label htmlFor="email">Alamat Email</Label>
+              <Input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                autoFocus
+              />
+            </InputGroup>
+            <Button type="submit" disabled={isSubmitting}>
+              <FiMail style={{ marginRight: '8px' }} />
+              {isSubmitting ? 'Mengirim...' : 'Kirim Link Reset'}
+            </Button>
+            <BackLink to="/login">Kembali ke Halaman Login</BackLink>
+          </Form>
+        </FormBox>
+      </FormPanel>
     </PageContainer>
   );
 }

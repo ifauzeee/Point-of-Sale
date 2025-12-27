@@ -11,10 +11,10 @@ import DatePicker from 'react-datepicker';
 import "react-datepicker/dist/react-datepicker.css";
 import { motion, AnimatePresence } from 'framer-motion';
 import PageWrapper from '../components/PageWrapper';
-// --- PENAMBAHAN: Import fungsi dari date-fns ---
+
 import { startOfDay, endOfDay, subDays, startOfMonth, endOfMonth } from 'date-fns';
 
-// --- Styled Components (tambahkan ini) ---
+
 const QuickFilterButtons = styled.div`
     display: flex;
     gap: 10px;
@@ -43,7 +43,7 @@ const FilterButton = styled.button`
         color: var(--primary-color);
     }
 `;
-// --- (Styled-components lainnya tidak berubah) ---
+
 
 const PageContainer = styled.div`
     padding: 30px;
@@ -181,7 +181,7 @@ function HistoryPage() {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [startDate, setStartDate] = useState(new Date(new Date().setDate(new Date().getDate() - 30)));
     const [endDate, setEndDate] = useState(new Date());
-    
+
     const [isConfirmOpen, setIsConfirmOpen] = useState(false);
     const [confirmAction, setConfirmAction] = useState({ action: null, id: null });
     const [modalContent, setModalContent] = useState({ title: '', message: '' });
@@ -202,17 +202,17 @@ function HistoryPage() {
             toast.error("Gagal menyiapkan data untuk dicetak.");
         }
     };
-    
+
     useEffect(() => {
         if (orderToPrint) {
             const timer = setTimeout(() => {
-                if (receiptRef.current) { handlePrint(); } 
+                if (receiptRef.current) { handlePrint(); }
                 else { toast.error("Gagal mencetak: Komponen struk tidak siap."); }
             }, 500);
             return () => clearTimeout(timer);
         }
     }, [orderToPrint, handlePrint]);
-    
+
     const handleQuickFilterChange = (filter) => {
         const now = new Date();
         setActiveFilter(filter);
@@ -237,12 +237,12 @@ function HistoryPage() {
 
     const fetchOrders = useCallback(async () => {
         setLoading(true);
-        // Setiap kali fetch, reset activeFilter jika tanggal diubah manual
+
         if (activeFilter === '' || activeFilter === null) {
-            // Jika filter diubah manual, jangan aktifkan tombol mana pun
+
             setActiveFilter('');
         }
-        
+
         try {
             const res = await getOrders(startDate, endDate);
             setOrders(res.data);
@@ -257,7 +257,7 @@ function HistoryPage() {
     useEffect(() => {
         fetchOrders();
     }, [fetchOrders]);
-    
+
     const handleViewDetail = async (orderId) => {
         try {
             const res = await getOrderById(orderId);
@@ -329,9 +329,9 @@ function HistoryPage() {
                     <PageHeader>
                         <Title>Riwayat Transaksi</Title>
                     </PageHeader>
-                    
+
                     <FilterContainer>
-                        <span style={{fontWeight: 500}}>Filter Tanggal:</span>
+                        <span style={{ fontWeight: 500 }}>Filter Tanggal:</span>
                         <DatePickerWrapper>
                             <DatePicker selected={startDate} onChange={(date) => { setStartDate(date); setActiveFilter(''); }} dateFormat="dd/MM/yyyy" maxDate={endDate} />
                         </DatePickerWrapper>
@@ -344,8 +344,8 @@ function HistoryPage() {
                             <FilterButton onClick={() => handleQuickFilterChange('last7')} $active={activeFilter === 'last7'}>7 Hari</FilterButton>
                             <FilterButton onClick={() => handleQuickFilterChange('thisMonth')} $active={activeFilter === 'thisMonth'}>Bulan Ini</FilterButton>
                         </QuickFilterButtons>
-                        <ExportButton onClick={handleExport}><FiDownload size={16}/> Ekspor CSV</ExportButton>
-                        <ClearHistoryButton onClick={() => openConfirmation('clearAll')}><FiAlertTriangle size={16}/> Hapus Riwayat</ClearHistoryButton>
+                        <ExportButton onClick={handleExport}><FiDownload size={16} /> Ekspor CSV</ExportButton>
+                        <ClearHistoryButton onClick={() => openConfirmation('clearAll')}><FiAlertTriangle size={16} /> Hapus Riwayat</ClearHistoryButton>
                     </FilterContainer>
 
                     <TableContainer>
@@ -353,13 +353,13 @@ function HistoryPage() {
                             <Table>
                                 <thead>
                                     <tr>
-                                        <Th style={{width: '10%'}}>ID Pesanan</Th>
-                                        <Th style={{width: '25%'}}>Tanggal</Th>
-                                        <Th style={{width: '15%'}}>Kasir</Th>
-                                        <Th style={{width: '15%'}}>Pelanggan</Th>
-                                        <Th style={{width: '10%', textAlign: 'center'}}>Metode</Th>
-                                        <Th style={{width: '15%', textAlign: 'right'}}>Total</Th>
-                                        <Th style={{width: '10%', textAlign: 'center'}}>Aksi</Th>
+                                        <Th style={{ width: '10%' }}>ID Pesanan</Th>
+                                        <Th style={{ width: '25%' }}>Tanggal</Th>
+                                        <Th style={{ width: '15%' }}>Kasir</Th>
+                                        <Th style={{ width: '15%' }}>Pelanggan</Th>
+                                        <Th style={{ width: '10%', textAlign: 'center' }}>Metode</Th>
+                                        <Th style={{ width: '15%', textAlign: 'right' }}>Total</Th>
+                                        <Th style={{ width: '10%', textAlign: 'center' }}>Aksi</Th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -371,9 +371,9 @@ function HistoryPage() {
                                                     <Td>{new Date(order.created_at).toLocaleString('id-ID')}</Td>
                                                     <Td>{order.cashier_name}</Td>
                                                     <Td>{order.customer_name || '-'}</Td>
-                                                    <Td style={{textAlign: 'center'}}>{order.payment_method}</Td>
-                                                    <Td style={{textAlign: 'right', fontWeight: 600}}>Rp {new Intl.NumberFormat('id-ID').format(order.total_amount)}</Td>
-                                                    <Td style={{textAlign: 'center'}}>
+                                                    <Td style={{ textAlign: 'center' }}>{order.payment_method}</Td>
+                                                    <Td style={{ textAlign: 'right', fontWeight: 600 }}>Rp {new Intl.NumberFormat('id-ID').format(order.total_amount)}</Td>
+                                                    <Td style={{ textAlign: 'center' }}>
                                                         <ActionButton onClick={() => handleViewDetail(order.id)}>
                                                             <FiEye size={18} />
                                                         </ActionButton>
@@ -385,7 +385,7 @@ function HistoryPage() {
                                             ))
                                         ) : (
                                             <Tr>
-                                                <Td colSpan="7" style={{textAlign: 'center', padding: '50px 0'}}>
+                                                <Td colSpan="7" style={{ textAlign: 'center', padding: '50px 0' }}>
                                                     Tidak ada riwayat transaksi pada rentang tanggal ini.
                                                 </Td>
                                             </Tr>
@@ -397,9 +397,9 @@ function HistoryPage() {
                     </TableContainer>
                 </PageContainer>
             </PageWrapper>
-            
+
             {isModalOpen && selectedOrder && (
-                <OrderDetailModal 
+                <OrderDetailModal
                     isOpen={isModalOpen}
                     onClose={handleCloseModal}
                     order={selectedOrder}

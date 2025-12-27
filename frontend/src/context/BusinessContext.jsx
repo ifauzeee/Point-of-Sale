@@ -21,29 +21,29 @@ export const BusinessProvider = ({ children }) => {
                 setLoading(false);
                 return;
             }
-            
+
             const decoded = jwtDecode(token);
             const userRole = decoded.role;
 
             if (userRole?.toLowerCase() === 'admin') {
                 setLoading(true);
                 const res = await getBusinessSettings();
-                
+
                 if (res.data) {
-                    // Cek apakah payment_methods adalah string sebelum parsing
+
                     let paymentMethods = res.data.payment_methods;
                     if (typeof paymentMethods === 'string') {
                         try {
                             paymentMethods = JSON.parse(paymentMethods);
                         } catch (e) {
                             console.error("Failed to parse payment_methods:", e);
-                            paymentMethods = ['Tunai', 'Kartu', 'QRIS']; // Fallback default
+                            paymentMethods = ['Tunai', 'Kartu', 'QRIS'];
                         }
                     }
-                    
+
                     const parsedSettings = {
                         ...res.data,
-                        // Pastikan hasilnya selalu array yang valid
+
                         payment_methods: Array.isArray(paymentMethods) ? paymentMethods : ['Tunai', 'Kartu', 'QRIS'],
                         tax_rate: parseFloat(res.data.tax_rate) || 0,
                         receipt_footer_text: res.data.receipt_footer_text || 'Terima Kasih!',

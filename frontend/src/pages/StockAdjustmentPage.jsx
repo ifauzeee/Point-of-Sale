@@ -1,4 +1,4 @@
-// frontend/src/pages/StockAdjustmentPage.jsx
+
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
@@ -7,7 +7,7 @@ import { toast } from 'react-toastify';
 import { FiArrowLeft, FiSave, FiSearch } from 'react-icons/fi';
 import Skeleton from 'react-loading-skeleton';
 
-// --- Styled Components ---
+
 const PageContainer = styled.div`
     padding: 30px;
     max-width: 1200px;
@@ -71,12 +71,12 @@ const SearchInput = styled.input`
     border: 1px solid var(--border-color);
     border-radius: 8px;
     margin-bottom: 15px;
-    background-color: var(--bg-main); /* Sinkron dengan theme */
-    color: var(--text-primary); /* Sinkron dengan theme */
+    background-color: var(--bg-main);
+    color: var(--text-primary);
 
     &::placeholder {
-        color: var(--text-placeholder); /* Sinkron dengan theme */
-        opacity: 0.8; /* Sedikit transparansi untuk placeholder */
+        color: var(--text-placeholder);
+        opacity: 0.8;
     }
 
     &:focus {
@@ -215,7 +215,7 @@ function StockAdjustmentPage() {
                 success: 'Stok berhasil diperbarui!',
                 error: 'Gagal memperbarui stok.'
             });
-            // Reset state & refresh data
+
             setSelectedProduct(null);
             setFormData({ newStockQuantity: '', type: 'adjustment', reason: '' });
             const res = await getProducts();
@@ -227,7 +227,7 @@ function StockAdjustmentPage() {
             setIsSubmitting(false);
         }
     };
-    
+
     return (
         <PageContainer>
             <PageHeader>

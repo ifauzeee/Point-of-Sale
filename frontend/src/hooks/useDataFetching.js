@@ -1,4 +1,4 @@
-// frontend/src/hooks/useDataFetching.js
+
 import { useState, useEffect, useCallback } from 'react';
 import { toast } from 'react-toastify';
 

@@ -7,7 +7,7 @@ import { FiSave, FiPlus, FiTrash2, FiArrowLeft, FiUpload } from 'react-icons/fi'
 import { formatRupiah as formatCurrency, parseRupiah as parseCurrency } from '../utils/formatters';
 import PageWrapper from '../components/PageWrapper';
 
-// --- Styled Components ---
+
 const PageContainer = styled.div`
     padding: 30px;
     max-width: 900px;
@@ -259,7 +259,6 @@ const RecipeRow = styled.div`
 `;
 
 const AddRecipeItemButton = styled(AddVariantButton)``;
-// --- End of Styled Components ---
 
 function ProductFormPage() {
     const { id } = useParams();
@@ -335,7 +334,7 @@ function ProductFormPage() {
         };
         fetchInitialData();
     }, [fetchProductData]);
-    
+
     useEffect(() => {
         if (formData.category_id) {
             getSubCategories(formData.category_id)
@@ -345,7 +344,7 @@ function ProductFormPage() {
             setSubCategories([]);
         }
     }, [formData.category_id]);
-    
+
     const handleChange = (e) => {
         const { name, value } = e.target;
         if (name === "category_id") {
@@ -371,7 +370,7 @@ function ProductFormPage() {
         if (formData.variants.length <= 1) return toast.warn("Produk harus memiliki setidaknya satu varian.");
         setFormData({ ...formData, variants: formData.variants.filter((_, i) => i !== index) });
     };
-    
+
     const handleRecipeItemChange = (index, field, value) => {
         const newItems = [...formData.recipeItems];
         newItems[index][field] = value;
@@ -405,7 +404,7 @@ function ProductFormPage() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
-        
+
         let imageUrlToSend = formData.image_url;
         if (selectedFile) {
             const formDataForUpload = new FormData();
@@ -425,7 +424,7 @@ function ProductFormPage() {
             image_url: imageUrlToSend,
             expiration_date: formData.expiration_date || null
         };
-        
+
         const promise = isEditing ? updateProduct(id, productData) : createProduct(productData);
         try {
             await toast.promise(promise, {
@@ -496,7 +495,7 @@ function ProductFormPage() {
                         <FileInputContainer>
                             <Input name="image_url" value={selectedFile ? selectedFile.name : formData.image_url} onChange={handleChange} placeholder="URL Gambar atau pilih file" disabled={!!selectedFile} />
                             <UploadButton type="button" onClick={triggerFileInput}> <FiUpload /> Unggah </UploadButton>
-                            <FileInput type="file" accept="image/*" onChange={handleFileChange} ref={fileInputRef} />
+
                         </FileInputContainer>
                         {selectedFile && <small style={{ color: 'var(--text-secondary)', marginTop: '5px' }}>File dipilih: {selectedFile.name}</small>}
                         {formData.image_url && !selectedFile && <small style={{ color: 'var(--text-secondary)', marginTop: '5px' }}>URL Gambar: {formData.image_url}</small>}

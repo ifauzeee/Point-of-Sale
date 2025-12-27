@@ -1,16 +1,16 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\RawMaterialsPage.jsx
+
 
 import React, { useState, useEffect, useCallback } from 'react';
 import styled from 'styled-components';
 import { getRawMaterials, createRawMaterial, updateRawMaterial, deleteRawMaterial } from '../services/api';
 import RawMaterialFormModal from '../components/RawMaterialFormModal';
-import ConfirmationModal from '../components/ConfirmationModal'; // Import ConfirmationModal
+import ConfirmationModal from '../components/ConfirmationModal';
 import { toast } from 'react-toastify';
 import { FiEdit, FiTrash2, FiPlus, FiBox } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import PageWrapper from '../components/PageWrapper';
 
-// --- Styled Components ---
+
 const PageContainer = styled.div`
     padding: 30px;
     height: 100%;
@@ -120,7 +120,7 @@ const EmptyStateTitle = styled.h3`
     margin-bottom: 10px;
 `;
 
-// --- Animation Variants & Helper Functions ---
+
 const tableRowVariants = {
     hidden: { opacity: 0, y: -10 },
     visible: (i) => ({
@@ -132,7 +132,7 @@ const tableRowVariants = {
 
 const formatCurrency = (value) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(value || 0);
 
-// --- Component Logic ---
+
 function RawMaterialsPage() {
     const [materials, setMaterials] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -210,7 +210,7 @@ function RawMaterialsPage() {
             setMaterialToDelete(null);
         }
     };
-    
+
     const renderTableContent = () => {
         if (materials.length > 0) {
             return (
@@ -245,7 +245,7 @@ function RawMaterialsPage() {
                 </TableContainer>
             );
         }
-        
+
         return (
             <EmptyStateContainer>
                 <FiBox size={48} />
@@ -260,7 +260,7 @@ function RawMaterialsPage() {
             <PageWrapper loading={loading}>
                 <PageContainer>
                     <PageHeader>
-                        <Title><FiBox/> Manajemen Bahan Baku</Title>
+                        <Title><FiBox /> Manajemen Bahan Baku</Title>
                         <AddButton onClick={() => handleOpenModal()}>
                             <FiPlus /> Tambah Bahan Baku
                         </AddButton>
@@ -268,7 +268,7 @@ function RawMaterialsPage() {
                     {renderTableContent()}
                 </PageContainer>
             </PageWrapper>
-            
+
             <RawMaterialFormModal
                 isOpen={isModalOpen}
                 onClose={handleCloseModal}

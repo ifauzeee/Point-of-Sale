@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { BusinessContext } from '../context/BusinessContext';
 
 const Receipt = React.forwardRef(({ order }, ref) => {
-    // Gunakan BusinessContext untuk mendapatkan data pengaturan
+
     const { settings } = useContext(BusinessContext);
 
     if (!order) {
@@ -15,31 +15,31 @@ const Receipt = React.forwardRef(({ order }, ref) => {
     return (
         <div ref={ref} style={{ fontFamily: "'Courier New', Courier, monospace", fontSize: '12px', color: '#000', width: '300px', padding: '20px' }}>
             <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-                {/* Tampilkan logo jika URL-nya ada di pengaturan */}
+
                 {settings.receipt_logo_url && (
-                    <img 
-                        src={settings.receipt_logo_url} 
-                        alt="Logo Toko" 
-                        style={{ maxWidth: '100px', maxHeight: '50px', marginBottom: '10px' }} 
+                    <img
+                        src={settings.receipt_logo_url}
+                        alt="Logo Toko"
+                        style={{ maxWidth: '100px', maxHeight: '50px', marginBottom: '10px' }}
                     />
                 )}
-                {/* Gunakan data dinamis dari 'settings' */}
+
                 <h2 style={{ margin: 0, fontSize: '16px' }}>{settings.business_name || 'Toko Anda'}</h2>
                 <p style={{ margin: '2px 0' }}>{settings.address || 'Alamat Toko Anda'}</p>
                 <p style={{ margin: '2px 0' }}>Telp: {settings.phone_number || 'Nomor Telepon Anda'}</p>
             </div>
-            
+
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '5px' }}>
                 <span>No: #{order.id}</span>
-                <span>{new Date(order.created_at).toLocaleString('id-ID', {day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit'})}</span>
+                <span>{new Date(order.created_at).toLocaleString('id-ID', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' })}</span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '5px' }}>
                 <span>Kasir: {order.cashier_name}</span>
                 <span>Pelanggan: {order.customer_name || '-'}</span>
             </div>
-            
+
             <hr style={{ border: 0, borderTop: '1px dashed #ccc', margin: '10px 0' }} />
-            
+
             <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '10px' }}>
                 <thead>
                     <tr>
@@ -58,9 +58,9 @@ const Receipt = React.forwardRef(({ order }, ref) => {
                     ))}
                 </tbody>
             </table>
-            
+
             <hr style={{ border: 0, borderTop: '1px dashed #ccc', margin: '10px 0' }} />
-            
+
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <tbody>
                     <tr>
@@ -68,7 +68,7 @@ const Receipt = React.forwardRef(({ order }, ref) => {
                         <td style={{ textAlign: 'right' }} colSpan="2">Rp {formatCurrency(order.subtotal_amount)}</td>
                     </tr>
                     {order.tax_amount > 0 && (
-                         <tr>
+                        <tr>
                             <td>Pajak</td>
                             <td style={{ textAlign: 'right' }} colSpan="2">Rp {formatCurrency(order.tax_amount)}</td>
                         </tr>
@@ -89,9 +89,9 @@ const Receipt = React.forwardRef(({ order }, ref) => {
                     )}
                 </tbody>
             </table>
-            
+
             <div style={{ textAlign: 'center', marginTop: '20px' }}>
-                {/* Gunakan teks footer dinamis dari 'settings' */}
+
                 <p>{settings.receipt_footer_text || 'Terima Kasih!'}</p>
             </div>
         </div>
@@ -101,7 +101,7 @@ const Receipt = React.forwardRef(({ order }, ref) => {
 Receipt.displayName = 'Receipt';
 
 Receipt.propTypes = {
-  order: PropTypes.object,
+    order: PropTypes.object,
 };
 
 export default Receipt;

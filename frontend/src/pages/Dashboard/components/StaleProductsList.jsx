@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\pages\Dashboard\components\StaleProductsList.jsx
+
 
 import React from 'react';
 import PropTypes from 'prop-types';
@@ -132,15 +132,15 @@ function StaleProductsList({ loading, staleProducts = [] }) {
 }
 
 StaleProductsList.propTypes = {
-  loading: PropTypes.bool,
-  staleProducts: PropTypes.arrayOf(
-    PropTypes.shape({
-      id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
-      name: PropTypes.string.isRequired,
-      stock: PropTypes.number.isRequired,
-      lastSoldDate: PropTypes.string,
-    })
-  ),
+    loading: PropTypes.bool,
+    staleProducts: PropTypes.arrayOf(
+        PropTypes.shape({
+            id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+            name: PropTypes.string.isRequired,
+            stock: PropTypes.number.isRequired,
+            lastSoldDate: PropTypes.string,
+        })
+    ),
 };
 
 export default StaleProductsList;

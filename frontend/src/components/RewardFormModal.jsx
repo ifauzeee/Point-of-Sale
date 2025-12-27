@@ -1,4 +1,4 @@
-// C:\Users\Ibnu\Project\smart-pos\frontend\src\components\RewardFormModal.jsx
+
 
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
@@ -115,73 +115,73 @@ const Button = styled.button`
 `;
 
 function RewardFormModal({ isOpen, onClose, onSave, reward, isSubmitting }) {
-    const [formData, setFormData] = useState({ name: '', description: '', points_cost: '', is_active: true });
-    const isEditing = Boolean(reward);
+  const [formData, setFormData] = useState({ name: '', description: '', points_cost: '', is_active: true });
+  const isEditing = Boolean(reward);
 
-    useEffect(() => {
-        if (isOpen) {
-            // Jika sedang mengedit, isi form dengan data hadiah. Jika tidak, reset form.
-            setFormData(reward || { name: '', description: '', points_cost: '', is_active: true });
-        }
-    }, [reward, isOpen]);
+  useEffect(() => {
+    if (isOpen) {
 
-    const handleChange = (e) => {
-        const { name, value, type, checked } = e.target;
-        setFormData(prev => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
-    };
+      setFormData(reward || { name: '', description: '', points_cost: '', is_active: true });
+    }
+  }, [reward, isOpen]);
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        // Pastikan biaya poin dikirim sebagai angka
-        onSave({ ...formData, points_cost: parseInt(formData.points_cost, 10) });
-    };
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData(prev => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
+  };
 
-    return (
-        <AnimatePresence>
-            {isOpen && (
-                <ModalBackdrop initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                    <ModalContainer initial={{ y: -50 }} animate={{ y: 0 }} exit={{ y: 50 }}>
-                        <form onSubmit={handleSubmit}>
-                            <ModalHeader>
-                                <ModalTitle>{isEditing ? 'Edit Hadiah' : 'Tambah Hadiah Baru'}</ModalTitle>
-                                <CloseButton type="button" onClick={onClose}><FiX size={24} /></CloseButton>
-                            </ModalHeader>
-                            <ModalBody>
-                                <InputGroup>
-                                    <Label htmlFor="name">Nama Hadiah</Label>
-                                    <Input id="name" name="name" value={formData.name} onChange={handleChange} required autoFocus />
-                                </InputGroup>
-                                <InputGroup>
-                                    <Label htmlFor="description">Deskripsi (Opsional)</Label>
-                                    <Input as="textarea" rows="3" id="description" name="description" value={formData.description} onChange={handleChange} />
-                                </InputGroup>
-                                <InputGroup>
-                                    <Label htmlFor="points_cost">Biaya Poin</Label>
-                                    <Input id="points_cost" type="number" name="points_cost" value={formData.points_cost} onChange={handleChange} required min="1" />
-                                </InputGroup>
-                                <CheckboxContainer>
-                                    <input type="checkbox" id="is_active" name="is_active" checked={formData.is_active} onChange={handleChange} />
-                                    <Label htmlFor="is_active">Aktifkan Hadiah</Label>
-                                </CheckboxContainer>
-                            </ModalBody>
-                            <ModalFooter>
-                                <Button type="button" onClick={onClose}>Batal</Button>
-                                <Button type="submit" $primary disabled={isSubmitting}>{isSubmitting ? 'Menyimpan...' : 'Simpan'}</Button>
-                            </ModalFooter>
-                        </form>
-                    </ModalContainer>
-                </ModalBackdrop>
-            )}
-        </AnimatePresence>
-    );
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    onSave({ ...formData, points_cost: parseInt(formData.points_cost, 10) });
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <ModalBackdrop initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <ModalContainer initial={{ y: -50 }} animate={{ y: 0 }} exit={{ y: 50 }}>
+            <form onSubmit={handleSubmit}>
+              <ModalHeader>
+                <ModalTitle>{isEditing ? 'Edit Hadiah' : 'Tambah Hadiah Baru'}</ModalTitle>
+                <CloseButton type="button" onClick={onClose}><FiX size={24} /></CloseButton>
+              </ModalHeader>
+              <ModalBody>
+                <InputGroup>
+                  <Label htmlFor="name">Nama Hadiah</Label>
+                  <Input id="name" name="name" value={formData.name} onChange={handleChange} required autoFocus />
+                </InputGroup>
+                <InputGroup>
+                  <Label htmlFor="description">Deskripsi (Opsional)</Label>
+                  <Input as="textarea" rows="3" id="description" name="description" value={formData.description} onChange={handleChange} />
+                </InputGroup>
+                <InputGroup>
+                  <Label htmlFor="points_cost">Biaya Poin</Label>
+                  <Input id="points_cost" type="number" name="points_cost" value={formData.points_cost} onChange={handleChange} required min="1" />
+                </InputGroup>
+                <CheckboxContainer>
+                  <input type="checkbox" id="is_active" name="is_active" checked={formData.is_active} onChange={handleChange} />
+                  <Label htmlFor="is_active">Aktifkan Hadiah</Label>
+                </CheckboxContainer>
+              </ModalBody>
+              <ModalFooter>
+                <Button type="button" onClick={onClose}>Batal</Button>
+                <Button type="submit" $primary disabled={isSubmitting}>{isSubmitting ? 'Menyimpan...' : 'Simpan'}</Button>
+              </ModalFooter>
+            </form>
+          </ModalContainer>
+        </ModalBackdrop>
+      )}
+    </AnimatePresence>
+  );
 }
 
 RewardFormModal.propTypes = {
-    isOpen: PropTypes.bool.isRequired,
-    onClose: PropTypes.func.isRequired,
-    onSave: PropTypes.func.isRequired,
-    reward: PropTypes.object,
-    isSubmitting: PropTypes.bool.isRequired,
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+  onSave: PropTypes.func.isRequired,
+  reward: PropTypes.object,
+  isSubmitting: PropTypes.bool.isRequired,
 };
 
 export default RewardFormModal;

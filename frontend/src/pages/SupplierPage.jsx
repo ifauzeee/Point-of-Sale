@@ -9,7 +9,7 @@ import { motion } from 'framer-motion';
 import PageWrapper from '../components/PageWrapper';
 import { useDataFetching } from '../hooks/useDataFetching';
 
-// --- Styled Components ---
+
 const PageContainer = styled.div`
     padding: 30px;
     height: 100%;
@@ -147,7 +147,7 @@ function SupplierPage() {
             handleCloseModal();
         }
     };
-    
+
     const openDeleteConfirmation = (supplier) => {
         setSupplierToDelete(supplier);
         setIsConfirmOpen(true);
@@ -227,7 +227,7 @@ function SupplierPage() {
                 </PageContainer>
             </PageWrapper>
 
-            <SupplierFormModal 
+            <SupplierFormModal
                 isOpen={isModalOpen}
                 onClose={handleCloseModal}
                 onSave={handleSaveSupplier}

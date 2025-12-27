@@ -1,4 +1,4 @@
-// frontend/src/pages/ResetPasswordPage.jsx
+
 
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
@@ -8,7 +8,7 @@ import { toast } from 'react-toastify';
 import { FiSave } from 'react-icons/fi';
 import { jwtDecode } from 'jwt-decode';
 
-// --- Styled Components (Sama seperti LoginPage) ---
+
 const PageContainer = styled.div`
   display: flex;
   height: 100vh;
@@ -147,47 +147,47 @@ function ResetPasswordPage() {
     } catch (err) {
       toast.error(err.response?.data?.message || 'Gagal mereset password.');
     } finally {
-        setIsSubmitting(false);
+      setIsSubmitting(false);
     }
   };
 
   return (
     <PageContainer>
-        <BrandingPanel>
-            <BrandingContent>
-                <BrandingTitle>Buat Password Baru</BrandingTitle>
-                <BrandingSubtitle>Keamanan akun Anda adalah prioritas kami. Silakan buat password baru yang kuat.</BrandingSubtitle>
-            </BrandingContent>
-        </BrandingPanel>
-        <FormPanel>
-            <FormBox>
-                <Title>Reset Password</Title>
-                {isValidToken ? (
-                <>
-                    <Subtitle>Masukkan password baru Anda di bawah ini.</Subtitle>
-                    <Form onSubmit={handleSubmit}>
-                    <InputGroup>
-                        <Label htmlFor="password">Password Baru</Label>
-                        <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoFocus />
-                    </InputGroup>
-                    <InputGroup>
-                        <Label htmlFor="confirmPassword">Konfirmasi Password Baru</Label>
-                        <Input id="confirmPassword" type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
-                    </InputGroup>
-                    <Button type="submit" disabled={isSubmitting}>
-                        <FiSave style={{ marginRight: '8px' }}/> 
-                        {isSubmitting ? 'Menyimpan...' : 'Simpan Password Baru'}
-                    </Button>
-                    </Form>
-                </>
-                ) : (
-                <>
-                    <ErrorMessage>{error}</ErrorMessage>
-                    <BackLink to="/forgot-password">Minta link baru</BackLink>
-                </>
-                )}
-            </FormBox>
-        </FormPanel>
+      <BrandingPanel>
+        <BrandingContent>
+          <BrandingTitle>Buat Password Baru</BrandingTitle>
+          <BrandingSubtitle>Keamanan akun Anda adalah prioritas kami. Silakan buat password baru yang kuat.</BrandingSubtitle>
+        </BrandingContent>
+      </BrandingPanel>
+      <FormPanel>
+        <FormBox>
+          <Title>Reset Password</Title>
+          {isValidToken ? (
+            <>
+              <Subtitle>Masukkan password baru Anda di bawah ini.</Subtitle>
+              <Form onSubmit={handleSubmit}>
+                <InputGroup>
+                  <Label htmlFor="password">Password Baru</Label>
+                  <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoFocus />
+                </InputGroup>
+                <InputGroup>
+                  <Label htmlFor="confirmPassword">Konfirmasi Password Baru</Label>
+                  <Input id="confirmPassword" type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
+                </InputGroup>
+                <Button type="submit" disabled={isSubmitting}>
+                  <FiSave style={{ marginRight: '8px' }} />
+                  {isSubmitting ? 'Menyimpan...' : 'Simpan Password Baru'}
+                </Button>
+              </Form>
+            </>
+          ) : (
+            <>
+              <ErrorMessage>{error}</ErrorMessage>
+              <BackLink to="/forgot-password">Minta link baru</BackLink>
+            </>
+          )}
+        </FormBox>
+      </FormPanel>
     </PageContainer>
   );
 }

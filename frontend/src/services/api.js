@@ -62,11 +62,15 @@ API.interceptors.response.use(
             errorResponse.status = error.response.status;
             switch (error.response.status) {
                 case 401:
-                    errorResponse.message = 'Unauthorized access. Please log in again.';
-                    errorResponse.code = 'UNAUTHORIZED';
-                    localStorage.removeItem('token');
-                    if (typeof window !== 'undefined') {
-                        window.location.href = '/login';
+                    if (window.location.pathname !== '/login') {
+                        errorResponse.message = 'Unauthorized access. Please log in again.';
+                        errorResponse.code = 'UNAUTHORIZED';
+                        localStorage.removeItem('token');
+                        if (typeof window !== 'undefined') {
+                            window.location.href = '/login';
+                        }
+                    } else {
+                        errorResponse.message = error.response.data?.message || 'Email atau password salah.';
                     }
                     break;
                 case 403:

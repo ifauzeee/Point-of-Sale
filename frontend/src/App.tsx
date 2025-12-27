@@ -1,5 +1,4 @@
 
-
 import React, { useContext, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { createGlobalStyle } from 'styled-components';
@@ -11,6 +10,11 @@ import styled from 'styled-components';
 import { ThemeProvider, ThemeContext } from './context/ThemeContext';
 import { BusinessProvider } from './context/BusinessContext';
 import { ShiftProvider } from './context/ShiftContext';
+
+import OnboardingTutorial from './components/OnboardingTutorial';
+import HelpCenter from './components/HelpCenter';
+import StoreStatusBanner from './components/StoreStatusBanner';
+import LowStockNotification from './components/LowStockNotification';
 
 
 import LoginPage from './pages/LoginPage';
@@ -26,7 +30,7 @@ import AppPasswordTutorialPage from './pages/AppPasswordTutorialPage';
 import SupplierPage from './pages/SupplierPage';
 import CustomerPage from './pages/CustomerPage';
 import ProductFormPage from './pages/ProductFormPage';
-import ExpensesPage from './pages/ExpensesPage';
+import ExpensesPage from './pages/expensespage';
 import ReceiveStockPage from './pages/ReceiveStockPage';
 import QuickActionsPage from './pages/QuickActionsPage';
 import TargetPage from './pages/TargetPage';
@@ -151,7 +155,8 @@ function MobileRedirectHandler() {
 }
 
 function AppContent() {
-    const { theme } = useContext(ThemeContext);
+    const themeContext = useContext(ThemeContext);
+    const theme = themeContext?.theme || 'light';
 
     return (
         <SkeletonTheme baseColor={theme === 'dark' ? '#232834' : '#EAECEF'} highlightColor={theme === 'dark' ? '#3A4151' : '#ffffff'}>
@@ -160,6 +165,11 @@ function AppContent() {
             <BrowserRouter>
                 <MobileRedirectHandler />
                 <SyncManager />
+
+                {/* New UX Components */}
+                <OnboardingTutorial />
+                <HelpCenter />
+                <LowStockNotification />
 
                 <Routes>
                     <Route path="/login" element={<LoginPage />} />
@@ -173,7 +183,7 @@ function AppContent() {
 
                     <Route element={<ProtectedRoute />}>
                         <Route element={<Layout />}>
-                            <Route path="/pos" element={<PosPage />} />
+                            <Route path="/pos" element={<><StoreStatusBanner /><PosPage /></>} />
 
                             <Route element={<AdminRoute />}>
                                 <Route path="/dashboard" element={<DashboardPage />} />

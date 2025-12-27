@@ -14,7 +14,7 @@ import CustomerSelectModal from '../components/CustomerSelectModal';
 import VariantSelectModal from '../components/VariantSelectModal';
 import HeldCartsModal from '../components/HeldCartsModal';
 import Receipt from '../components/Receipt';
-import StartShiftModal from '../components/StartShiftModal';
+import StartShiftScreen from '../components/StartShiftScreen';
 import { BusinessContext } from '../context/BusinessContext';
 import { ShiftContext } from '../context/ShiftContext';
 import PageWrapper from '../components/PageWrapper';
@@ -104,44 +104,111 @@ const ProductGrid = styled(motion.div)`
     }
 `;
 const ProductCard = styled(motion.div)`
-    border-radius: 12px;
+    border-radius: 20px;
+    background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     overflow: hidden;
     position: relative;
     cursor: ${(props) => (props.$disabled ? 'not-allowed' : 'pointer')};
-    opacity: ${(props) => (props.$disabled ? 0.9 : 1)};
-    transition: all 0.2s ease-in-out;
-    aspect-ratio: 1 / 1;
+    opacity: ${(props) => (props.$disabled ? 0.7 : 1)};
+    aspect-ratio: 0.8; 
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease;
+    
+    &:hover {
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        border-color: var(--primary-color);
+    }
+`;
+
+const ProductImage = styled.div`
+    width: 100%;
+    height: 65%;
     background-image: url(${(props) => props.src});
     background-size: cover;
     background-position: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    &:hover:not([disabled]) {
-        transform: translateY(-5px) scale(1.03);
-        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    position: relative;
+    
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.05));
     }
 `;
+
 const ProductInfo = styled.div`
-    padding: 20px 15px 15px 15px;
-    text-align: left;
-    width: 100%;
-    color: #FFFFFF;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+    padding: 15px 18px;
+    background-color: var(--bg-surface);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+    position: relative;
 `;
+
 const ProductName = styled.h4`
     margin: 0;
-    font-size: 0.9rem;
-    font-weight: 600;
-    white-space: nowrap;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
+    margin-bottom: 8px;
 `;
-const ProductPrice = styled.p`
-    margin: 4px 0 0 0;
-    font-weight: 500;
-    font-size: 0.85rem;
+
+const ProductPrice = styled.div`
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+`;
+
+const AddButton = styled.div`
+    width: 32px;
+    height: 32px;
+    background-color: var(--bg-main);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    transition: all 0.2s;
+    
+    ${ProductCard}:hover & {
+        background-color: var(--primary-color);
+        color: white;
+    }
+`;
+
+const StockBadge = styled.div`
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: ${(props) => (props.$low ? 'var(--red-color)' : 'rgba(0, 0, 0, 0.6)')};
+    backdrop-filter: blur(4px);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 3;
+    pointer-events: none;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 `;
 const CartPanel = styled(motion.aside)`
     background-color: var(--bg-surface);
@@ -393,6 +460,12 @@ function cartReducer(state, action) {
             const cartItemId = `${product.id}-${variant.id}`;
             const existingItemIndex = state.items.findIndex(item => item.cartItemId === cartItemId);
 
+            const currentQuantity = existingItemIndex > -1 ? state.items[existingItemIndex].quantity : 0;
+            if (currentQuantity + 1 > product.stock) {
+                toast.error(`Stok tidak cukup. Sisa: ${product.stock}`);
+                return state;
+            }
+
             if (existingItemIndex > -1) {
                 const newItems = [...state.items];
                 newItems[existingItemIndex].quantity += 1;
@@ -406,6 +479,7 @@ function cartReducer(state, action) {
                     price: variant.price,
                     image_url: product.image_url,
                     quantity: 1,
+                    stock: product.stock
                 };
                 return { ...state, items: [...state.items, newItem] };
             }
@@ -414,8 +488,17 @@ function cartReducer(state, action) {
             const { cartItemId, change } = action.payload;
             const itemIndex = state.items.findIndex(item => item.cartItemId === cartItemId);
             if (itemIndex < 0) return state;
+
             const newItems = [...state.items];
-            newItems[itemIndex].quantity += change;
+            const item = newItems[itemIndex];
+            const newQuantity = item.quantity + change;
+
+            if (change > 0 && item.stock !== undefined && newQuantity > item.stock) {
+                toast.error(`Stok tidak cukup. Sisa: ${item.stock}`);
+                return state;
+            }
+
+            newItems[itemIndex].quantity = newQuantity;
             if (newItems[itemIndex].quantity <= 0) {
                 return { ...state, items: newItems.filter(item => item.cartItemId !== cartItemId) };
             }
@@ -450,7 +533,10 @@ function PosPage() {
     const [selectedProductForVariant, setSelectedProductForVariant] = useState(null);
     const [isHeldCartsModalOpen, setIsHeldCartsModalOpen] = useState(false);
     const { settings } = useContext(BusinessContext);
-    const { activeShift, isLoadingShift, refreshShiftStatus } = useContext(ShiftContext);
+    const shiftContext = useContext(ShiftContext);
+    const activeShift = shiftContext?.activeShift;
+    const isLoadingShift = shiftContext?.isLoadingShift ?? true;
+    const refreshShiftStatus = shiftContext?.refreshShiftStatus || (() => Promise.resolve());
     const [heldCarts, setHeldCarts] = useState(() => {
         const saved = localStorage.getItem('heldCarts');
         return saved ? JSON.parse(saved) : [];
@@ -484,6 +570,12 @@ function PosPage() {
         onAfterPrint: () => setOrderToPrint(null),
     });
 
+    useEffect(() => {
+        if (orderToPrint && receiptRef.current) {
+            handlePrint();
+        }
+    }, [orderToPrint, handlePrint]);
+
     const handlePrintReceipt = useCallback(async (orderId) => {
         try {
             const res = await getOrderById(orderId);
@@ -494,21 +586,12 @@ function PosPage() {
     }, []);
 
     useEffect(() => {
-        if (orderToPrint) {
-            const timer = setTimeout(() => {
-                if (receiptRef.current) {
-                    handlePrint();
-                } else {
-                    toast.error("Gagal mencetak: Komponen struk tidak siap.");
-                }
-            }, 500);
-            return () => clearTimeout(timer);
-        }
-    }, [orderToPrint, handlePrint]);
-
-    useEffect(() => {
         localStorage.setItem('heldCarts', JSON.stringify(heldCarts));
     }, [heldCarts]);
+
+    useEffect(() => {
+        refreshShiftStatus();
+    }, [refreshShiftStatus]);
 
     useEffect(() => {
         const fetchProductData = async () => {
@@ -673,7 +756,19 @@ function PosPage() {
         toast.warn('Keranjang yang ditahan telah dihapus.');
     };
 
-    const filteredProducts = products.filter((p) => {
+    const getProductStockInCart = useCallback((productId) => {
+        const cartItems = cart.filter(item => item.productId === productId);
+        return cartItems.reduce((acc, item) => acc + item.quantity, 0);
+    }, [cart]);
+
+    const filteredProducts = products.map(product => {
+        const inCartQty = getProductStockInCart(product.id);
+        const adjustedStock = Math.max(0, product.stock - inCartQty);
+        return {
+            ...product,
+            adjustedStock
+        };
+    }).filter((p) => {
         const term = searchTerm.toLowerCase();
         if (!term) return true;
         const nameMatch = p.name.toLowerCase().includes(term);
@@ -686,7 +781,12 @@ function PosPage() {
             <PanelHeader>
                 <SearchContainer>
                     <SearchIcon size={18} />
-                    <SearchInput placeholder="Cari nama atau barcode..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+                    <SearchInput
+                        key="main-search-input"
+                        placeholder="Cari nama atau barcode..."
+                        value={searchTerm || ''}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                    />
                 </SearchContainer>
             </PanelHeader>
             <ProductGrid>
@@ -698,14 +798,27 @@ function PosPage() {
                     filteredProducts.map((product) => (
                         <ProductCard
                             key={product.id}
-                            $disabled={product.stock <= 0}
-                            onClick={() => product.stock > 0 && handleProductClick(product)}
-                            whileHover={product.stock > 0 ? { scale: 1.03 } : {}}
-                            src={product.image_url || `https://placehold.co/200`}
+                            $disabled={product.adjustedStock <= 0}
+                            onClick={() => product.adjustedStock > 0 && handleProductClick(product)}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.3 }}
                         >
+                            {product.adjustedStock > 0 && (
+                                <StockBadge $low={product.adjustedStock < 10}>
+                                    {product.adjustedStock} Stok
+                                </StockBadge>
+                            )}
+                            <ProductImage src={product.image_url || `https://placehold.co/200`} />
+
                             <ProductInfo>
                                 <ProductName>{product.name}</ProductName>
-                                <ProductPrice>{getPriceDisplay(product.variants)}</ProductPrice>
+                                <ProductPrice>
+                                    {getPriceDisplay(product.variants)}
+                                    <AddButton>
+                                        <FiPlus size={16} />
+                                    </AddButton>
+                                </ProductPrice>
                             </ProductInfo>
                         </ProductCard>
                     ))
@@ -781,7 +894,7 @@ function PosPage() {
                         <ActionButton onClick={handleApplyCoupon}><FiTag /> Terapkan</ActionButton>
                     )}
                 </PromoSection>
-                {cart.length > 0 && (
+                {cart.length > 0 ? (
                     <>
                         <TotalRow>
                             <span>Subtotal</span>
@@ -799,6 +912,12 @@ function PosPage() {
                         </TotalRow>
                         <CheckoutButton onClick={() => setIsCheckoutModalOpen(true)}>Bayar Sekarang</CheckoutButton>
                     </>
+                ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '200px', color: 'var(--text-secondary)', textAlign: 'center' }}>
+                        <FiShoppingCart size={48} style={{ marginBottom: '16px', opacity: 0.5 }} />
+                        <p>Keranjang masih kosong.</p>
+                        <small>Pilih produk di sebelah kiri untuk mulai transaksi.</small>
+                    </div>
                 )}
             </CheckoutSection>
         </CartPanel>
@@ -812,7 +931,12 @@ function PosPage() {
                         <PanelHeader>
                             <SearchContainer>
                                 <SearchIcon size={18} />
-                                <SearchInput placeholder="Cari nama produk atau barcode..." />
+                                <SearchInput
+                                    key="skeleton-search"
+                                    placeholder="Cari nama produk atau barcode..."
+                                    value=""
+                                    readOnly
+                                />
                             </SearchContainer>
                         </PanelHeader>
                         <ProductGrid>
@@ -829,8 +953,9 @@ function PosPage() {
         );
     }
 
-    if (userRole === 'kasir' && !activeShift) {
-        return <StartShiftModal onShiftStarted={refreshShiftStatus} />;
+
+    if ((userRole === 'kasir' || userRole === 'admin') && !activeShift) {
+        return <StartShiftScreen onShiftStarted={refreshShiftStatus} />;
     }
 
     return (

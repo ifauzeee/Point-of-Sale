@@ -174,7 +174,7 @@ function CheckoutModal({ isOpen, onClose, cartTotal, onConfirmCheckout, paymentM
         <ModalBackdrop initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           <ModalContainer initial={{ y: 50 }} animate={{ y: 0 }} exit={{ y: 50 }}>
             <ModalHeader>
-              <ModalTitle>Pembayaran</ModalTitle>
+              <ModalTitle>Proses Pembayaran</ModalTitle>
             </ModalHeader>
             <ModalBody>
               <InfoRow>
@@ -193,7 +193,7 @@ function CheckoutModal({ isOpen, onClose, cartTotal, onConfirmCheckout, paymentM
               </InfoRow>
               <div>
                 <label style={{ display: 'block', marginBottom: '8px', fontWeight: 500, color: 'var(--text-secondary)' }}>
-                  Metode Pembayaran
+                  Pilih Cara Bayar
                 </label>
                 <PaymentMethodContainer>
                   {paymentMethods.length === 0 ? (
@@ -238,7 +238,7 @@ function CheckoutModal({ isOpen, onClose, cartTotal, onConfirmCheckout, paymentM
             <ModalFooter>
               <Button onClick={onClose}>Batal</Button>
               <Button $primary onClick={handleConfirm} disabled={isConfirmDisabled}>
-                Konfirmasi & Proses
+                Selesaikan Transaksi
               </Button>
             </ModalFooter>
           </ModalContainer>

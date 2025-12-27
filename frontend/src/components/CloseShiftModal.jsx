@@ -39,8 +39,8 @@ function CloseShiftModal({ shiftId, onShiftClosed, onClose }) {
         }
         setIsSubmitting(true);
         try {
-            await closeShift(shiftId, { physicalEndingCash: cashAmount });
-            onShiftClosed();
+            const res = await closeShift(shiftId, { physicalEndingCash: cashAmount });
+            onShiftClosed(res.data.report || null);
         } catch (error) {
             console.error(error);
             toast.error(error.response?.data?.message || 'Gagal menutup shift.');
@@ -52,9 +52,9 @@ function CloseShiftModal({ shiftId, onShiftClosed, onClose }) {
     return (
         <ModalBackdrop initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onClose}>
             <ModalContainer initial={{ y: -50 }} animate={{ y: 0 }} onClick={e => e.stopPropagation()}>
-                <ModalTitle>Konfirmasi Tutup Shift</ModalTitle>
+                <ModalTitle>Tutup Kasir?</ModalTitle>
                 <p style={{ color: 'var(--text-secondary)', marginBottom: '30px', textAlign: 'left', lineHeight: '1.6' }}>
-                    Anda akan otomatis keluar. Hitung uang tunai fisik di laci dan masukkan jumlahnya di bawah ini.
+                    Sesi Anda akan berakhir. Silakan hitung uang tunai fisik di laci saat ini.
                 </p>
                 <form onSubmit={handleSubmit}>
                     <label htmlFor="physicalEndingCash" style={{ fontWeight: 500, marginBottom: '8px', display: 'block' }}>Kas Akhir Fisik (Rp)</label>
@@ -68,7 +68,7 @@ function CloseShiftModal({ shiftId, onShiftClosed, onClose }) {
                         autoFocus
                     />
                     <Button type="submit" disabled={isSubmitting || !physicalEndingCash}>
-                        <FiLogOut /> {isSubmitting ? 'Memproses...' : 'Konfirmasi & Tutup Shift'}
+                        <FiLogOut /> {isSubmitting ? 'Memproses...' : 'Tutup Kasir & Cetak'}
                     </Button>
                 </form>
             </ModalContainer>

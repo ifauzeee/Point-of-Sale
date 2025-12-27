@@ -10,6 +10,7 @@ import { useShift } from '../context/ShiftContext';
 import { BusinessContext } from '../context/BusinessContext';
 import CloseShiftModal from './CloseShiftModal';
 import { toast } from 'react-toastify';
+import ShiftReport from './ShiftReport';
 
 const SidebarContainer = styled.div`
     width: 250px;
@@ -242,12 +243,61 @@ function Sidebar() {
         navigate('/login');
     };
 
-    const handleShiftClosed = () => {
+
+    const [reportToPrint, setReportToPrint] = useState(null);
+    const reportRef = React.useRef(null);
+
+    const triggerPrint = React.useCallback(() => {
+        if (reportRef.current) {
+            const printWindow = window.open('', '_blank');
+            if (printWindow) {
+                printWindow.document.write('<html><head><title>Laporan Shift</title>');
+                printWindow.document.write('<style>');
+                printWindow.document.write(`
+                    body { font-family: 'Courier New', monospace; font-size: 12px; width: 80mm; margin: 0; padding: 10px; }
+                    .report-container { width: 100%; }
+                    .header { text-align: center; border-bottom: 1px dashed #000; padding-bottom: 10px; margin-bottom: 10px; }
+                    .row { display: flex; justify-content: space-between; padding: 4px 0; }
+                    .divider { border-top: 1px dashed #000; margin: 10px 0; }
+                    .total { font-weight: bold; font-size: 14px; }
+                    .footer { text-align: center; margin-top: 15px; font-size: 10px; }
+                `);
+                printWindow.document.write('</style></head><body>');
+                printWindow.document.write(reportRef.current.innerHTML);
+                printWindow.document.write('</body></html>');
+                printWindow.document.close();
+                printWindow.focus();
+                printWindow.print();
+                printWindow.close();
+            }
+
+            setReportToPrint(null);
+            localStorage.removeItem('token');
+            refreshShiftStatus();
+            navigate('/login', { replace: true });
+        }
+    }, [navigate, refreshShiftStatus]);
+
+    useEffect(() => {
+        if (reportToPrint && reportRef.current) {
+            const timer = setTimeout(() => {
+                triggerPrint();
+            }, 200);
+            return () => clearTimeout(timer);
+        }
+    }, [reportToPrint, triggerPrint]);
+
+    const handleShiftClosed = (reportData) => {
         setCloseShiftModalOpen(false);
-        toast.success('Shift berhasil ditutup. Anda akan segera logout.');
-        localStorage.removeItem('token');
-        refreshShiftStatus();
-        navigate('/login', { replace: true });
+        if (reportData) {
+            setReportToPrint(reportData);
+            toast.success('Shift ditutup. Mencetak laporan...');
+        } else {
+            toast.success('Shift berhasil ditutup. Anda akan segera logout.');
+            localStorage.removeItem('token');
+            refreshShiftStatus();
+            navigate('/login', { replace: true });
+        }
     };
 
     const businessName = settings?.business_name || 'Smart POS';
@@ -259,44 +309,44 @@ function Sidebar() {
                 <NavList>
                     <li>
                         <NavItem to="/pos">
-                            <FiShoppingCart size={20} /> Kasir
+                            <FiShoppingCart size={20} /> Menu Kasir
                         </NavItem>
                     </li>
                     {localUserRole && localUserRole.toLowerCase() === 'admin' && (
                         <>
                             <li>
                                 <NavItem to="/dashboard">
-                                    <FiGrid size={20} /> Dashboard
+                                    <FiGrid size={20} /> Beranda
                                 </NavItem>
                             </li>
                             <li>
                                 <NavItem to="/products">
-                                    <FiPackage size={20} /> Produk
+                                    <FiPackage size={20} /> Daftar Produk
                                 </NavItem>
                             </li>
                             <li>
                                 <NavItem to="/history">
-                                    <FiList size={20} /> Riwayat
+                                    <FiList size={20} /> Riwayat Transaksi
                                 </NavItem>
                             </li>
                             <li>
                                 <NavItem to="/reports">
-                                    <FiFileText size={20} /> Laporan
+                                    <FiFileText size={20} /> Laporan Keuangan
                                 </NavItem>
                             </li>
                             <li>
                                 <NavItem to="/shift-history">
-                                    <FiClock size={20} /> Riwayat Shift
+                                    <FiClock size={20} /> Riwayat Buka/Tutup
                                 </NavItem>
                             </li>
                             <li>
                                 <NavItem to="/quick-actions">
-                                    <FiZap size={20} /> Aksi Cepat
+                                    <FiZap size={20} /> Menu Lainnya
                                 </NavItem>
                             </li>
                             <li>
                                 <NavItem to="/settings">
-                                    <FiSettings size={20} /> Setelan
+                                    <FiSettings size={20} /> Setelan Sistem
                                 </NavItem>
                             </li>
                         </>
@@ -306,7 +356,7 @@ function Sidebar() {
                 <ActionButtonsContainer>
                     {localUserRole === 'kasir' && activeShift && (
                         <CloseShiftButton onClick={() => setCloseShiftModalOpen(true)}>
-                            <FiPower size={20} /> Tutup Shift
+                            <FiPower size={20} /> Tutup Toko
                         </CloseShiftButton>
                     )}
                     <LogoutButton onClick={handleLogout}>
@@ -315,6 +365,7 @@ function Sidebar() {
                 </ActionButtonsContainer>
             </SidebarContainer>
 
+
             {isCloseShiftModalOpen && activeShift && (
                 <CloseShiftModal
                     shiftId={activeShift.id}
@@ -322,6 +373,9 @@ function Sidebar() {
                     onShiftClosed={handleShiftClosed}
                 />
             )}
+            <div style={{ display: 'none' }}>
+                <ShiftReport ref={reportRef} reportData={reportToPrint} businessName={businessName} />
+            </div>
         </>
     );
 }

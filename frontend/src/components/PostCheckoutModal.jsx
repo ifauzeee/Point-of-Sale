@@ -50,25 +50,25 @@ function PostCheckoutModal({ isOpen, onClose, orderId, onPrint }) {
         <ModalBackdrop initial="hidden" animate="visible" exit="exit" onClick={onClose}>
           <ModalContainer variants={modalVariants} onClick={(e) => e.stopPropagation()}>
             <SuccessIcon><FiCheckCircle size={32} /></SuccessIcon>
-            <ModalTitle>Transaksi Berhasil!</ModalTitle>
-            <ModalSubtitle>Pesanan #{orderId} telah berhasil diproses.</ModalSubtitle>
+            <ModalTitle>Pembayaran Berhasil! 🎉</ModalTitle>
+            <ModalSubtitle>Transaksi #{orderId} sudah tersimpan.</ModalSubtitle>
 
             <Form onSubmit={handleSendReceipt}>
               <Input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Kirim struk ke email (opsional)"
+                placeholder="Email pelanggan (opsional)"
               />
               <ButtonGroup>
                 <Button type="button" onClick={() => onPrint(orderId)}>
-                  <FiPrinter /> Cetak
+                  <FiPrinter /> Cetak Struk
                 </Button>
                 <Button type="submit" $primary disabled={!email || isSending}>
-                  <FiSend /> {isSending ? 'Mengirim...' : 'Kirim'}
+                  <FiSend /> {isSending ? 'Mengirim...' : 'Kirim Email'}
                 </Button>
                 <FullWidthButton type="button" onClick={onClose}>
-                  Selesai (Transaksi Baru)
+                  ✓ Lanjut ke Transaksi Berikutnya
                 </FullWidthButton>
               </ButtonGroup>
             </Form>

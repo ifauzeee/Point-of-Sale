@@ -80,6 +80,15 @@ CustomTooltip.propTypes = {
 CustomTooltip.displayName = 'CustomTooltip';
 
 function TopProductsChart({ loading, data = [] }) {
+    const formattedData = useMemo(() => {
+        return data.map(item => ({
+            ...item,
+            shortName: item.name || 'Produk Tidak Diketahui',
+        }));
+    }, [data]);
+
+    const top10Data = formattedData.slice(0, 10);
+
     if (loading) {
         return (
             <ChartContainer>
@@ -90,15 +99,6 @@ function TopProductsChart({ loading, data = [] }) {
             </ChartContainer>
         );
     }
-
-    const formattedData = useMemo(() => {
-        return data.map(item => ({
-            ...item,
-            shortName: item.name || 'Produk Tidak Diketahui',
-        }));
-    }, [data]);
-
-    const top10Data = formattedData.slice(0, 10);
 
     return (
         <ChartContainer>

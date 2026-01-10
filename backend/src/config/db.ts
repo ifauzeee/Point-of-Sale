@@ -13,7 +13,7 @@ const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
   timezone: process.env.DB_TIMEZONE || '+07:00',
-  dateStrings: true
+  dateStrings: true,
 });
 
 export default pool;

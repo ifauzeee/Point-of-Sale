@@ -1,17 +1,4 @@
-# Ketergantungan dan Paket
-node_modules/
-/frontend/node_modules
-/backend/node_modules
-
-# File Build & Output
-/frontend/dist
-/frontend/build
-/backend/exports
-/backend/uploads
-dist/
-build/
-
-# File Log
+# Logs
 logs
 *.log
 npm-debug.log*
@@ -20,26 +7,63 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# File Konfigurasi Lingkungan (SANGAT PENTING!)
-.env
-.env.*
-!.env.example
+# Dependencies
+node_modules
+.pnpm-store
 
-# File Sistem Operasi
+# Build outputs
+dist
+dist-ssr
+*.local
+build
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+
+# OS
 .DS_Store
 Thumbs.db
 
-# File Editor & IDE
-.vscode/
-.idea/
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
 
-# File Cache & Temporary
-.npm
-.eslintcache
-.vite-node-sourcemap-cache
+# Test coverage
+coverage
+*.lcov
+
+# Temporary files
+*.tmp
+*.temp
 .cache
 
-# Laporan Vitest/Testing
-/coverage
+# Debug
+.eslintcache
 
-semua-file-kodingan.txt
+# Docker
+docker-compose.override.yml
+
+# Uploads (user generated content)
+backend/src/uploads/*
+!backend/src/uploads/.gitkeep
+uploads/*
+
+# Database dumps
+*.sql
+!backend/database/schema.sql
+
+# Package manager locks (keep pnpm-lock.yaml only)
+package-lock.json
+yarn.lock
+
+# Misc
+*.bak
+*.swp
+*~

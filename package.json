@@ -2,15 +2,40 @@
   "name": "smart-pos-root",
   "private": true,
   "version": "1.0.0",
+  "description": "Smart POS - Modern Point of Sale System",
+  "author": "Smart POS Team",
+  "license": "MIT",
   "scripts": {
     "dev": "concurrently \"pnpm run dev:backend\" \"pnpm run dev:frontend\"",
     "dev:backend": "pnpm --filter backend start",
     "dev:frontend": "pnpm --filter smart-pos dev",
     "install:all": "pnpm install",
     "build": "pnpm --filter \"./**\" build",
-    "lint": "pnpm --filter \"./**\" lint"
+    "build:backend": "pnpm --filter backend build",
+    "build:frontend": "pnpm --filter smart-pos build",
+    "lint": "pnpm --filter \"./**\" lint",
+    "lint:fix": "pnpm --filter \"./**\" lint -- --fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,json,md}\"",
+    "clean": "rimraf node_modules frontend/node_modules backend/node_modules frontend/dist backend/dist",
+    "db:start": "docker compose up -d db",
+    "db:stop": "docker compose down",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "prepush": "pnpm format && pnpm lint && pnpm build",
+    "prebuild:prod": "pnpm format && pnpm lint",
+    "validate": "pnpm format:check && pnpm lint",
+    "prepare:deploy": "pnpm install && pnpm format && pnpm lint && pnpm build"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
-  }
+    "concurrently": "^8.2.2",
+    "prettier": "^3.2.0",
+    "rimraf": "^5.0.5"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.0"
 }

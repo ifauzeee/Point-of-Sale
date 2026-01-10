@@ -44,12 +44,13 @@ const NotificationItem = styled.div`
   background-color: var(--bg-main);
   border: 1px solid var(--border-color);
   font-size: 0.95rem;
-  cursor: ${props => props.$isActionable ? 'pointer' : 'default'};
+  cursor: ${(props) => (props.$isActionable ? 'pointer' : 'default')};
   transition: all 0.2s ease-in-out;
 
   &:hover {
-    background-color: ${props => props.$isActionable ? 'var(--bg-surface)' : 'var(--bg-main)'};
-    border-color: ${props => props.$isActionable ? 'var(--primary-color)' : 'var(--border-color)'};
+    background-color: ${(props) => (props.$isActionable ? 'var(--bg-surface)' : 'var(--bg-main)')};
+    border-color: ${(props) =>
+      props.$isActionable ? 'var(--primary-color)' : 'var(--border-color)'};
   }
 
   svg {
@@ -60,22 +61,30 @@ const NotificationItem = styled.div`
 
   &.warning {
     border-left: 4px solid #ffa500;
-    svg { color: #ffa500; }
+    svg {
+      color: #ffa500;
+    }
   }
 
   &.danger {
     border-left: 4px solid var(--red-color);
-    svg { color: var(--red-color); }
+    svg {
+      color: var(--red-color);
+    }
   }
 
   &.info {
     border-left: 4px solid var(--primary-color);
-    svg { color: var(--primary-color); }
+    svg {
+      color: var(--primary-color);
+    }
   }
 
   &.success {
     border-left: 4px solid var(--green-color);
-    svg { color: var(--green-color); }
+    svg {
+      color: var(--green-color);
+    }
   }
 `;
 
@@ -95,81 +104,80 @@ const getFiIconComponent = (iconName) => {
 };
 
 function NotificationsPanel({ loading, notifications, insights }) {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const handleNotificationClick = (item) => {
-        if (item.type === 'danger' || item.type === 'warning') {
-            navigate('/purchase-orders/new');
-            toast.info('Buat Purchase Order baru untuk memesan ulang stok.');
-        }
-    };
-
-    const allItems = [
-        ...(Array.isArray(notifications) ? notifications : []).map((item, index) => ({
-            id: item.id || `notification-${index}`,
-            type: item.type || 'info',
-            icon: item.icon || 'FiBell',
-            text: item.text || 'No message',
-            source: 'notification',
-        })),
-        ...(Array.isArray(insights) ? insights : []).map((item, index) => ({
-            id: item.id || `insight-${index}`,
-            type: item.type || 'info',
-            icon: item.icon || 'FiInfo',
-            text: item.text || 'No description',
-            source: 'insight',
-        })),
-    ];
-
-    if (loading) {
-        return (
-            <PanelContainer>
-                <PanelTitle>
-                    <FiIcons.FiZap size={22} /> Notifikasi & Insight
-                </PanelTitle>
-                <Skeleton count={3} height={60} style={{ borderRadius: '12px', marginBottom: '15px' }} />
-            </PanelContainer>
-        );
+  const handleNotificationClick = (item) => {
+    if (item.type === 'danger' || item.type === 'warning') {
+      navigate('/purchase-orders/new');
+      toast.info('Buat Purchase Order baru untuk memesan ulang stok.');
     }
+  };
 
+  const allItems = [
+    ...(Array.isArray(notifications) ? notifications : []).map((item, index) => ({
+      id: item.id || `notification-${index}`,
+      type: item.type || 'info',
+      icon: item.icon || 'FiBell',
+      text: item.text || 'No message',
+      source: 'notification',
+    })),
+    ...(Array.isArray(insights) ? insights : []).map((item, index) => ({
+      id: item.id || `insight-${index}`,
+      type: item.type || 'info',
+      icon: item.icon || 'FiInfo',
+      text: item.text || 'No description',
+      source: 'insight',
+    })),
+  ];
+
+  if (loading) {
     return (
-        <PanelContainer>
-            <PanelTitle>
-                <FiIcons.FiZap size={22} /> Notifikasi & Insight
-            </PanelTitle>
-            {allItems.length > 0 ? (
-                <NotificationList>
-                    {allItems.map((item, index) => {
-                        const isActionable = item.source === 'notification' && (item.type === 'danger' || item.type === 'warning');
-                        return (
-                            <NotificationItem
-                                key={`${item.source}-${item.id}-${index}`}
-                                className={item.type}
-                                $isActionable={isActionable}
-                                onClick={() => isActionable && handleNotificationClick(item)}
-                            >
-                                {getFiIconComponent(item.icon)}
-                                <span>{item.text}</span>
-                            </NotificationItem>
-                        );
-                    })}
-                </NotificationList>
-            ) : (
-                <EmptyStateContainer>
-                    <FiIcons.FiCheckCircle size={48} />
-                    <p style={{ marginTop: '15px' }}>
-                        Semua aman. Tidak ada notifikasi penting saat ini.
-                    </p>
-                </EmptyStateContainer>
-            )}
-        </PanelContainer>
+      <PanelContainer>
+        <PanelTitle>
+          <FiIcons.FiZap size={22} /> Notifikasi & Insight
+        </PanelTitle>
+        <Skeleton count={3} height={60} style={{ borderRadius: '12px', marginBottom: '15px' }} />
+      </PanelContainer>
     );
+  }
+
+  return (
+    <PanelContainer>
+      <PanelTitle>
+        <FiIcons.FiZap size={22} /> Notifikasi & Insight
+      </PanelTitle>
+      {allItems.length > 0 ? (
+        <NotificationList>
+          {allItems.map((item, index) => {
+            const isActionable =
+              item.source === 'notification' && (item.type === 'danger' || item.type === 'warning');
+            return (
+              <NotificationItem
+                key={`${item.source}-${item.id}-${index}`}
+                className={item.type}
+                $isActionable={isActionable}
+                onClick={() => isActionable && handleNotificationClick(item)}
+              >
+                {getFiIconComponent(item.icon)}
+                <span>{item.text}</span>
+              </NotificationItem>
+            );
+          })}
+        </NotificationList>
+      ) : (
+        <EmptyStateContainer>
+          <FiIcons.FiCheckCircle size={48} />
+          <p style={{ marginTop: '15px' }}>Semua aman. Tidak ada notifikasi penting saat ini.</p>
+        </EmptyStateContainer>
+      )}
+    </PanelContainer>
+  );
 }
 
 NotificationsPanel.propTypes = {
-    loading: PropTypes.bool.isRequired,
-    notifications: PropTypes.array,
-    insights: PropTypes.array,
+  loading: PropTypes.bool.isRequired,
+  notifications: PropTypes.array,
+  insights: PropTypes.array,
 };
 
 export default NotificationsPanel;

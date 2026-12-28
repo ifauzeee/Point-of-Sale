@@ -204,12 +204,12 @@ function CheckoutModal({
             <ModalBody>
               <InfoRow>
                 <span>Subtotal:</span>
-                <span>Rp {formatRupiah(cartTotal)}</span>
+                <span>{formatRupiah(cartTotal)}</span>
               </InfoRow>
               {taxRate > 0 && (
                 <InfoRow>
                   <span>Pajak ({(taxRate * 100).toFixed(1)}%):</span>
-                  <span>Rp {formatRupiah(taxAmount)}</span>
+                  <span>{formatRupiah(taxAmount)}</span>
                 </InfoRow>
               )}
               <InfoRow
@@ -221,7 +221,7 @@ function CheckoutModal({
                 }}
               >
                 <strong>Total Akhir:</strong>
-                <strong>Rp {formatRupiah(finalTotal)}</strong>
+                <strong>{formatRupiah(finalTotal)}</strong>
               </InfoRow>
               <div>
                 <label
@@ -279,7 +279,7 @@ function CheckoutModal({
                   </div>
                   <InfoRow>
                     <span>Kembalian:</span>
-                    <span>Rp {formatRupiah(change)}</span>
+                    <span>{formatRupiah(change)}</span>
                   </InfoRow>
                 </>
               )}

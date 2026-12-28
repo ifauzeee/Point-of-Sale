@@ -149,7 +149,7 @@ function TargetPage() {
     const fetchTarget = async () => {
       try {
         const res = await getRevenueTarget();
-        const targetValue = res.data.monthly_revenue_target || '';
+        const targetValue = Math.round(res.data.monthly_revenue_target) || '';
         setMonthlyTarget(targetValue);
         setCalculatorTarget(targetValue);
       } catch (error) {

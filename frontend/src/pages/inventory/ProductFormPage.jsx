@@ -323,7 +323,11 @@ function ProductFormPage() {
             : '',
           variants:
             product.variants && product.variants.length > 0
-              ? product.variants
+              ? product.variants.map((variant) => ({
+                  ...variant,
+                  price: Math.round(variant.price),
+                  cost_price: Math.round(variant.cost_price),
+                }))
               : [{ name: 'Reguler', price: '', cost_price: '', barcode: '' }],
           recipeItems: product.recipeItems || [],
         });

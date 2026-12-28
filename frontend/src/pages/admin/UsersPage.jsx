@@ -243,7 +243,7 @@ function UsersPage() {
               >
                 <Td>{user.name}</Td>
                 <Td>{user.email}</Td>
-                <Td>{user.role_name}</Td>
+                <Td>{user.role}</Td>
                 <Td style={{ textAlign: 'center' }}>
                   <ActionButton onClick={() => handleOpenModal(user)}>
                     <FiEdit size={18} />

@@ -1,7 +1,14 @@
 import React from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
+
+const MotionContainer = styled(motion.div)`
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  height: 100%;
+`;
 
 const PageContainer = styled.div`
   padding: 30px;
@@ -30,17 +37,16 @@ const pageTransition = {
 const PageWrapper = ({ children }) => {
   return (
     <AnimatePresence mode="wait">
-      <motion.div
+      <MotionContainer
         key="page-content-wrapper"
         initial="initial"
         animate="animate"
         exit="exit"
         variants={pageVariants}
         transition={pageTransition}
-        style={{ display: 'flex', flexDirection: 'column', flexGrow: 1, height: '100%' }}
       >
         <PageContainer>{children}</PageContainer>
-      </motion.div>
+      </MotionContainer>
     </AnimatePresence>
   );
 };

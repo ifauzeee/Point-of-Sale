@@ -112,6 +112,7 @@ const ProductGrid = styled(motion.div)`
   padding: 25px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-auto-rows: max-content;
   gap: 25px;
   overflow-y: auto;
   @media (max-width: 600px) {
